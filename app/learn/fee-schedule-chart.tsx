@@ -14,6 +14,7 @@ import { usePolledInfo } from '@/lib/live/use-polled-info';
 import { MarketRow } from '@/lib/markets/types';
 import { BarList } from '../components/bar-list';
 import { tableBox } from '../components/table-box';
+import { Waiting } from '../components/waiting';
 
 /** The schedule changes rarely. */
 export const FEES_POLL_MS = 60 * 60_000;
@@ -32,12 +33,7 @@ export function FeeScheduleChart({
   rows: readonly MarketRow[];
 }) {
   const fees = useFeeSchedule(client);
-  if (!fees.data)
-    return (
-      <p style={{ color: 'var(--muted-foreground)' }}>
-        {fees.error || 'Loading the fee schedule…'}
-      </p>
-    );
+  if (!fees.data) return <Waiting>{fees.error || 'Loading the fee schedule…'}</Waiting>;
   const t = feeTable(fees.data.feeSchedule);
   const td = {
     padding: '0.15rem 0.7rem',

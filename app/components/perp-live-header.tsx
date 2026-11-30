@@ -8,6 +8,7 @@ import { INFO, MAIN_DEX } from '@/lib/hl/constants';
 import { ago, MISSING, pct, pctSigned, price, usdCompact } from '@/lib/format/format';
 import { useLiveClient } from '@/lib/live/use-live-client';
 import { usePolledInfo } from '@/lib/live/use-polled-info';
+import { Waiting } from './waiting';
 
 const AT_CAP_POLL_MS = 60_000;
 const HOUR_MS = 3_600_000;
@@ -32,11 +33,11 @@ export function PerpLiveHeader({ coin, dex }: { coin: string; dex: string }) {
           ? "Hyperliquid's live data for this exchange did not match its market list, so it is not shown."
           : 'No live figures for this market.';
     return (
-      <p style={{ color: 'var(--muted-foreground)' }}>
+      <Waiting>
         {client.universe.liveDexes().includes(dex)
           ? why
           : 'This exchange has no live markets: no live figures.'}
-      </p>
+      </Waiting>
     );
   }
   const { ctx } = row;

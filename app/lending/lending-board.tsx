@@ -20,6 +20,7 @@ import { useLiveClient } from '@/lib/live/use-live-client';
 import { usePolledInfo } from '@/lib/live/use-polled-info';
 import { RateCurveChart } from '../components/rate-curve-chart';
 import { tableBox } from '../components/table-box';
+import { Waiting } from '../components/waiting';
 
 /** The lending state: every minute on this page (plan §3.2). */
 const LENDING_POLL_MS = 60_000;
@@ -72,7 +73,7 @@ export function LendingBoard() {
         Could not load the lending market: {reply.error}
       </p>
     ) : (
-      <p style={{ color: 'var(--muted-foreground)' }}>Loading the lending market…</p>
+      <Waiting>Loading the lending market…</Waiting>
     );
   }
 

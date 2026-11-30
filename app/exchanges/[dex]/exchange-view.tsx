@@ -18,6 +18,7 @@ import { exchangePath } from '@/lib/markets/market-paths';
 import { sortBy } from '@/lib/markets/sort-by';
 import { useMarketRows } from '@/lib/markets/use-market-rows';
 import { tableBox } from '../../components/table-box';
+import { Waiting } from '../../components/waiting';
 
 const HOURS_PER_YEAR = 24 * 365;
 const MARGIN_TEXT: Record<MarginRule, string> = {
@@ -44,7 +45,7 @@ export function ExchangeView({ dex }: { dex: string }) {
         Could not load Hyperliquid&apos;s exchange lists: {error}
       </p>
     ) : (
-      <p style={{ color: 'var(--muted-foreground)' }}>Loading…</p>
+      <Waiting>Loading…</Waiting>
     );
   }
   const listing = exchanges.find((e) => e.dex === dex);
@@ -192,14 +193,12 @@ export function ExchangeView({ dex }: { dex: string }) {
           </p>
         </div>
       ) : (
-        <p style={{ color: 'var(--muted-foreground)' }}>Loading…</p>
+        <Waiting>Loading…</Waiting>
       )}
 
       <h2>Live markets</h2>
       {!ready ? (
-        <p style={{ color: 'var(--muted-foreground)' }}>
-          Waiting for Hyperliquid&apos;s live figures…
-        </p>
+        <Waiting>Waiting for Hyperliquid&apos;s live figures…</Waiting>
       ) : !live.length ? (
         <p>None: every market on this exchange has been delisted.</p>
       ) : (

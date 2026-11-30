@@ -6,7 +6,7 @@
  * cached for weeks, so a number there would go stale (owner, 2026-10-16).
  */
 import type { Metadata } from 'next';
-import { SITE_URL } from '../site';
+import { SITE_URL, X_HANDLE } from '../site';
 
 export const SITE_NAME = 'hlcharts';
 /** Written by the build (app/og.png/route.tsx). */
@@ -40,7 +40,7 @@ export function pageMetadata({
       description,
       images: [{ url: image, ...OG_IMAGE_SIZE, alt: OG_IMAGE_ALT }],
     },
-    twitter: { card: 'summary_large_image', title, description, images: [image] },
+    twitter: { card: 'summary_large_image', site: X_HANDLE, title, description, images: [image] },
     ...(robots === undefined ? {} : { robots }),
   };
 }

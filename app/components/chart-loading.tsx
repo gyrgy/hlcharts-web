@@ -6,6 +6,7 @@
 export function ChartLoading({ text }: { text: string }) {
   return (
     <div
+      data-nosnippet=""
       role="status"
       className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 rounded-lg bg-muted/80 px-4 text-center text-sm text-muted-foreground"
     >

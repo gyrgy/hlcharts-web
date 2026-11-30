@@ -15,6 +15,7 @@ import { withOiChange } from '@/lib/markets/with-oi-change';
 import { NEAR_CAP } from '@/lib/oi/near-cap';
 import { Segmented } from '../components/segmented';
 import { tableBox } from '../components/table-box';
+import { Waiting } from '../components/waiting';
 
 type Tab = 'all' | 'main' | 'builders' | 'spot';
 /** The builder-exchange filter's "every exchange" choice (a choice cannot be empty). */
@@ -218,7 +219,7 @@ export function MarketsTable() {
     remembered.current = false;
   };
 
-  if (!client) return <p>Loading…</p>;
+  if (!client) return <Waiting>Loading…</Waiting>;
 
   const enriched = withOiChange(live, oiOn ? previous : null);
   const perpRows = enriched.filter((r) => r.kind === 'perp');
@@ -356,7 +357,7 @@ export function MarketsTable() {
         <p style={{ color: 'var(--warning)' }}>Spot data: {spotError}</p>
       )}
       {pending && tab !== 'spot' ? (
-        <p>Waiting for Hyperliquid&apos;s live data…</p>
+        <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>
       ) : (
         <div {...tableBox('75vh')}>
           <table style={{ borderCollapse: 'collapse', fontSize: '0.9em' }}>

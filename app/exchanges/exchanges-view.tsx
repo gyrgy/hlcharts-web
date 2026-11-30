@@ -13,6 +13,7 @@ import { MAIN_DEX } from '@/lib/hl/constants';
 import { useMarketRows } from '@/lib/markets/use-market-rows';
 import { NEAR_CAP } from '@/lib/oi/near-cap';
 import { tableBox } from '../components/table-box';
+import { Waiting } from '../components/waiting';
 
 export function ExchangesView() {
   const { client, rows, ready } = useMarketRows();
@@ -29,7 +30,7 @@ export function ExchangesView() {
         Could not load Hyperliquid&apos;s exchange lists: {error}
       </p>
     ) : (
-      <p style={{ color: 'var(--muted-foreground)' }}>Loading the exchange lists…</p>
+      <Waiting>Loading the exchange lists…</Waiting>
     );
   }
   const summaries = exchangeSummaries(exchanges, ready ? rows : [], totals.caps);
@@ -53,11 +54,7 @@ export function ExchangesView() {
   ];
   return (
     <>
-      {!ready && (
-        <p style={{ color: 'var(--muted-foreground)' }}>
-          Waiting for Hyperliquid&apos;s live figures…
-        </p>
-      )}
+      {!ready && <Waiting>Waiting for Hyperliquid&apos;s live figures…</Waiting>}
       {totals.error && (
         <p style={{ color: 'var(--warning)' }}>Some exchange caps did not load: {totals.error}</p>
       )}

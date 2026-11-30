@@ -9,17 +9,13 @@ import { feeTable } from '@/lib/learn/fee-table';
 import { LiveClient } from '@/lib/live/live-client';
 import { useFeeSchedule } from './fee-schedule-chart';
 import { tableBox } from '../components/table-box';
+import { Waiting } from '../components/waiting';
 
 const EXAMPLE_USD = 10_000;
 
 export function BuilderFeeChart({ client }: { client: LiveClient }) {
   const fees = useFeeSchedule(client);
-  if (!fees.data)
-    return (
-      <p style={{ color: 'var(--muted-foreground)' }}>
-        {fees.error || 'Loading the fee schedule…'}
-      </p>
-    );
+  if (!fees.data) return <Waiting>{fees.error || 'Loading the fee schedule…'}</Waiting>;
   const base = feeTable(fees.data.feeSchedule).tiers[0];
   const lines = [
     { market: 'Perp', taker: base.perpTaker, builder: BUILDER_FEE_MAX.perp },

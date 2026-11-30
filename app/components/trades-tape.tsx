@@ -10,6 +10,7 @@ import { FEED } from '@/lib/hl/constants';
 import { price, usdCompact } from '@/lib/format/format';
 import { MarketNotLiveError } from '@/lib/live/live-client';
 import { useLiveClient } from '@/lib/live/use-live-client';
+import { Waiting } from './waiting';
 
 const KEEP = 30;
 
@@ -62,8 +63,7 @@ export function TradesTape({ coin }: { coin: string }) {
   }, [client, coin]);
 
   if (note) return <p style={{ color: 'var(--muted-foreground)' }}>{note}</p>;
-  if (!trades.length)
-    return <p style={{ color: 'var(--muted-foreground)' }}>Waiting for trades…</p>;
+  if (!trades.length) return <Waiting>Waiting for trades…</Waiting>;
   const td = {
     padding: '0.15rem 0.6rem',
     textAlign: 'right' as const,

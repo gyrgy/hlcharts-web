@@ -14,7 +14,7 @@ import { NavLinks } from './components/nav-links';
 import { ThemeToggle } from './components/theme-toggle';
 import { LiveStatus } from './live-status';
 import { ScrollRestore } from './scroll-restore';
-import { CONTACT_EMAIL } from '@/lib/site';
+import { CONTACT_EMAIL, X_HANDLE, X_URL } from '@/lib/site';
 
 export const EMBED_PREFIX = '/embed/';
 /** The page's width and side margins, shared by the header, the content and the footer. */
@@ -60,6 +60,9 @@ export function SiteChrome({ children }: { children: ReactNode }) {
           <Link href="/methodology/">Methodology</Link>
           <Link href="/legal/">Legal and privacy</Link>
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <a href={X_URL} rel="me">
+            X: {X_HANDLE}
+          </a>
           <span>Live data from Hyperliquid&apos;s public API.</span>
           <span>
             Not affiliated with Hyperliquid, trade.xyz or any other exchange; names and marks belong

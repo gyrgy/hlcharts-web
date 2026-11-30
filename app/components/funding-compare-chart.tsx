@@ -232,9 +232,11 @@ export function FundingCompareChart({
         </p>
       ))}
       {loaded.length > 0 && pending.length > 0 && (
-        <p className="my-1 text-sm text-muted-foreground" role="status">
-          {progress} The chart fills in from the left as it arrives.
-        </p>
+        <div data-nosnippet="" role="status">
+          <p className="my-1 text-sm text-muted-foreground">
+            {progress} The chart fills in from the left as it arrives.
+          </p>
+        </div>
       )}
       {/* useUPlot keeps the last chart when there is no data: hide it rather than show removed markets. */}
       <ChartFrame

@@ -18,6 +18,7 @@ import { exchangePath } from '@/lib/markets/market-paths';
 import { siblingVenue } from '@/lib/markets/sibling-rules';
 import { useMarketRows } from '@/lib/markets/use-market-rows';
 import { tableBox } from '../../components/table-box';
+import { Waiting } from '../../components/waiting';
 
 const HOURS_PER_YEAR = 24 * 365;
 const counted = (xs: (string | number)[]): string => {
@@ -41,10 +42,7 @@ export function CompareView() {
         Could not reach Hyperliquid: {startError || error}
       </p>
     );
-  if (!ready || !exchanges)
-    return (
-      <p style={{ color: 'var(--muted-foreground)' }}>Waiting for Hyperliquid&apos;s live data…</p>
-    );
+  if (!ready || !exchanges) return <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>;
 
   const venues = exchanges.filter((e) => e.live > 0);
   const summaries = new Map(exchangeSummaries(exchanges, rows, totals.caps).map((s) => [s.dex, s]));

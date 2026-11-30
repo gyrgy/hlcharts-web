@@ -15,6 +15,7 @@ import { NEAR_CAP } from '@/lib/oi/near-cap';
 import { oiBoard, OiRow } from '@/lib/oi/oi-board';
 import { OiTreemap } from '../components/oi-treemap';
 import { tableBox } from '../components/table-box';
+import { Waiting } from '../components/waiting';
 
 const venueName = (v: string): string => (v === MAIN_DEX ? 'main' : v);
 const ratio = (x: number | null): string =>
@@ -81,10 +82,7 @@ export function OiView() {
   if (!client) return null;
   if (startError)
     return <p style={{ color: 'var(--destructive)' }}>Could not reach Hyperliquid: {startError}</p>;
-  if (!ready)
-    return (
-      <p style={{ color: 'var(--muted-foreground)' }}>Waiting for Hyperliquid&apos;s live data…</p>
-    );
+  if (!ready) return <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>;
 
   const board = oiBoard(rows, client.universe.dexes);
   const venues = client.universe.liveDexes();

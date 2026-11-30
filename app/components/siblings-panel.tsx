@@ -20,6 +20,7 @@ import { buildSpotRows } from '@/lib/markets/build-spot-rows';
 import { isNameOnly, isSibling, siblingVenue } from '@/lib/markets/sibling-rules';
 import { MarketRow } from '@/lib/markets/types';
 import { tableBox } from './table-box';
+import { Waiting } from './waiting';
 
 const SPOT_POLL_MS = 5 * 60_000;
 const SIBLING_BOOK_POLL_MS = 30_000;
@@ -88,7 +89,7 @@ export function SiblingsPanel({ coin }: { coin: string }) {
     ...(spot.data ? buildSpotRows(spot.data, tick) : []),
   ];
   const target = rows.find((r) => r.key === coin);
-  if (!target) return <p style={{ color: 'var(--muted-foreground)' }}>Waiting for live data…</p>;
+  if (!target) return <Waiting>Waiting for live data…</Waiting>;
   const siblings = rows.filter((r) => isSibling(target, r));
   const nameOnly = rows.filter((r) => isNameOnly(target, r));
   const th = { ...td, borderBottom: '1px solid var(--border)' };

@@ -20,6 +20,7 @@ import {
 import { FundingCompareChart, MAX_PICKS, pickColour } from '../components/funding-compare-chart';
 import { Segmented } from '../components/segmented';
 import { tableBox } from '../components/table-box';
+import { Waiting } from '../components/waiting';
 
 type Tab = 'main' | 'builders';
 type Unit = 'hour' | 'year';
@@ -168,10 +169,7 @@ export function FundingView() {
   if (!client) return null;
   if (startError)
     return <p style={{ color: 'var(--destructive)' }}>Could not reach Hyperliquid: {startError}</p>;
-  if (!ready)
-    return (
-      <p style={{ color: 'var(--muted-foreground)' }}>Waiting for Hyperliquid&apos;s live data…</p>
-    );
+  if (!ready) return <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>;
 
   const board = fundingBoard(rows, client.universe.dexes);
   const builders = client.universe.liveDexes().filter((d) => d !== MAIN_DEX);

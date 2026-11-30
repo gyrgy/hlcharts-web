@@ -25,6 +25,7 @@ import { RateCurveChart } from '../components/rate-curve-chart';
 import { BuilderFeeChart } from './builder-fee-chart';
 import { FeeScheduleChart } from './fee-schedule-chart';
 import { TwapExample } from './twap-example';
+import { Waiting } from '../components/waiting';
 
 /** How many markets a bar chart shows. */
 const BARS = 12;
@@ -41,10 +42,7 @@ export function TermChart({ chart }: { chart: TermChartId }) {
   if (!client) return null;
   if (startError)
     return <p style={{ color: 'var(--destructive)' }}>Could not reach Hyperliquid: {startError}</p>;
-  if (!ready)
-    return (
-      <p style={{ color: 'var(--muted-foreground)' }}>Waiting for Hyperliquid&apos;s live data…</p>
-    );
+  if (!ready) return <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>;
 
   const perps = rows.filter((r) => r.kind === 'perp' && !r.delisted);
   const largest = sortBy(perps, (r) => r.oiUsd, true)[0];
@@ -149,12 +147,7 @@ export function TermChart({ chart }: { chart: TermChartId }) {
         <TwapExample client={client} coin={largest.key} label={label(largest)} />
       ) : null;
     case 'lending-curve': {
-      if (!lending.data)
-        return (
-          <p style={{ color: 'var(--muted-foreground)' }}>
-            {lending.error || 'Loading the lending market…'}
-          </p>
-        );
+      if (!lending.data) return <Waiting>{lending.error || 'Loading the lending market…'}</Waiting>;
       const stable = lendingRows(lending.data, client.universe.tokenNames).filter(
         (r) => !r.collateral && r.borrowFollowsModel && r.supplyFollowsModel
       );

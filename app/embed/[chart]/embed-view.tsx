@@ -16,6 +16,7 @@ import { FundingCompareChart } from '../../components/funding-compare-chart';
 import { PagePathContext } from '../../components/page-path-context';
 import { PriceChart } from '../../components/price-chart';
 import { TermChart } from '../../learn/term-chart';
+import { Waiting } from '../../components/waiting';
 
 /** The overview charts are drawn by the Learn chart switch, which already builds them from live data. */
 const OVERVIEW = {
@@ -106,10 +107,7 @@ export function EmbedView({ chart }: { chart: ChartId }) {
       </PagePathContext.Provider>
     );
   }
-  if (!markets)
-    return (
-      <p style={{ color: 'var(--muted-foreground)' }}>Loading Hyperliquid&apos;s market list…</p>
-    );
+  if (!markets) return <Waiting>Loading Hyperliquid&apos;s market list…</Waiting>;
 
   if (req.chart === 'market.price' || req.chart === 'market.funding') {
     const m = markets.get(req.market);

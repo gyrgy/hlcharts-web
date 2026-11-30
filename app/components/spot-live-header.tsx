@@ -5,6 +5,7 @@ import { SpotMetaAndAssetCtxs } from '@/lib/hl/types';
 import { MISSING, pctSigned, price, usdCompact } from '@/lib/format/format';
 import { useLiveClient } from '@/lib/live/use-live-client';
 import { usePolledInfo } from '@/lib/live/use-polled-info';
+import { Waiting } from './waiting';
 
 const SPOT_POLL_MS = 5 * 60_000;
 
@@ -17,10 +18,7 @@ export function SpotLiveHeader({ coin, quote }: { coin: string; quote: string })
   );
   if (!client) return null;
   const ctx = spot.data?.[1].find((c) => c.coin === coin);
-  if (!ctx)
-    return (
-      <p style={{ color: 'var(--muted-foreground)' }}>{spot.error || 'Waiting for live data…'}</p>
-    );
+  if (!ctx) return <Waiting>{spot.error || 'Waiting for live data…'}</Waiting>;
   const mark = Number(client.store.tick(coin)?.markPx ?? ctx.markPx);
   const prev = Number(ctx.prevDayPx);
   const items: [string, string][] = [

@@ -15,6 +15,7 @@ import { tiersText } from '@/lib/listings/tiers-text';
 import { useLiveClient } from '@/lib/live/use-live-client';
 import { usePolledInfo } from '@/lib/live/use-polled-info';
 import { tableBox } from '../components/table-box';
+import { Waiting } from '../components/waiting';
 
 /** Plan §3.3: listings change rarely. */
 const LISTINGS_POLL_MS = 5 * 60_000;
@@ -127,7 +128,7 @@ export function ListingsView() {
         Could not load Hyperliquid&apos;s market lists: {error}
       </p>
     ) : (
-      <p style={{ color: 'var(--muted-foreground)' }}>Loading the market lists…</p>
+      <Waiting>Loading the market lists…</Waiting>
     );
   }
 
@@ -208,9 +209,9 @@ export function ListingsView() {
 
       <h2>Listing auction</h2>
       {!a ? (
-        <p style={{ color: 'var(--muted-foreground)' }}>
+        <Waiting>
           {auction.error ? `Could not load the auction: ${auction.error}` : 'Loading…'}
-        </p>
+        </Waiting>
       ) : (
         <div style={{ maxWidth: '50rem' }}>
           {a.state === 'sold' && (

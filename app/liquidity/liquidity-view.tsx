@@ -20,6 +20,7 @@ import { MarketRow } from '@/lib/markets/types';
 import { useMarketRows } from '@/lib/markets/use-market-rows';
 import { Segmented } from '../components/segmented';
 import { tableBox } from '../components/table-box';
+import { Waiting } from '../components/waiting';
 
 type Tab = 'all' | 'main' | 'builders' | 'spot';
 const TABS: [Tab, string][] = [
@@ -88,10 +89,7 @@ export function LiquidityView() {
   if (!client) return null;
   if (startError)
     return <p style={{ color: 'var(--destructive)' }}>Could not reach Hyperliquid: {startError}</p>;
-  if (!ready)
-    return (
-      <p style={{ color: 'var(--muted-foreground)' }}>Waiting for Hyperliquid&apos;s live data…</p>
-    );
+  if (!ready) return <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>;
 
   const bandValue = DEPTH_BANDS[band];
   const sizeValue = TRADE_SIZES_USD[size];

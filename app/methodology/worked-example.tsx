@@ -6,6 +6,7 @@
  */
 import { usdCompact } from '@/lib/format/format';
 import { useMarketRows } from '@/lib/markets/use-market-rows';
+import { Waiting } from '../components/waiting';
 
 const EXAMPLE_DEX = 'xyz';
 const SHOWN = 5;
@@ -13,10 +14,7 @@ const SHOWN = 5;
 export function WorkedExample() {
   const { client, rows, ready } = useMarketRows();
   if (!client) return null;
-  if (!ready)
-    return (
-      <p style={{ color: 'var(--muted-foreground)' }}>Waiting for Hyperliquid&apos;s live data…</p>
-    );
+  if (!ready) return <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>;
   const live = rows
     .filter((r) => r.kind === 'perp' && !r.delisted && r.venue === EXAMPLE_DEX)
     .sort((a, b) => (b.oiUsd ?? 0) - (a.oiUsd ?? 0));

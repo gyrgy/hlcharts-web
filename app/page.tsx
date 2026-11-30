@@ -24,7 +24,7 @@ export default async function Home() {
   return (
     <main>
       <JsonLd data={websiteLd()} />
-      <h1>Hyperliquid charts and market data, live</h1>
+      <h1>hlcharts: Hyperliquid charts and market data, live</h1>
       <p style={{ maxWidth: '50rem' }}>
         Every market on Hyperliquid&apos;s main exchange, its builder exchanges and its spot market,
         with funding against Binance and Bybit, open-interest caps and the cost to trade, straight

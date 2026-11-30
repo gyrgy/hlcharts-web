@@ -20,6 +20,7 @@ import { useMarketRows } from '@/lib/markets/use-market-rows';
 import { NEAR_CAP } from '@/lib/oi/near-cap';
 import { MarketMap } from './components/market-map';
 import { tableBox } from './components/table-box';
+import { Waiting } from './components/waiting';
 
 /** The lending tile: every 5 min on the home page (plan §3.2). */
 const LENDING_POLL_MS = 5 * 60_000;
@@ -78,10 +79,7 @@ export function HomeLive() {
   if (!client) return null;
   if (startError)
     return <p style={{ color: 'var(--destructive)' }}>Could not reach Hyperliquid: {startError}</p>;
-  if (!ready)
-    return (
-      <p style={{ color: 'var(--muted-foreground)' }}>Waiting for Hyperliquid&apos;s live data…</p>
-    );
+  if (!ready) return <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>;
 
   const perps = rows.filter((r) => r.kind === 'perp' && !r.delisted);
   const venues = venueSummary(rows);
@@ -192,9 +190,9 @@ export function HomeLive() {
               <Link href="/lending/">All lending →</Link>
             </p>
           ) : (
-            <p style={{ color: 'var(--muted-foreground)', margin: 0 }}>
+            <Waiting style={{ margin: 0 }}>
               {lending.error ? `Could not load: ${lending.error}` : 'Loading…'}
-            </p>
+            </Waiting>
           )}
         </Card>
       </div>

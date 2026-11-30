@@ -16,6 +16,7 @@ import { usdCompact } from '@/lib/format/format';
 import { MarketNotLiveError } from '@/lib/live/live-client';
 import { useLiveClient } from '@/lib/live/use-live-client';
 import { usePolledInfo } from '@/lib/live/use-polled-info';
+import { Waiting } from './waiting';
 
 /** The grouped books change slowly at their scale; every 5 s costs 2 x 2 weight, ~24 of the tab's 600 a minute. */
 const GROUPED_POLL_MS = 5_000;
@@ -61,7 +62,7 @@ export function BookPanel({ coin }: { coin: string }) {
   }, [client, coin]);
 
   if (note) return <p style={{ color: 'var(--muted-foreground)' }}>{note}</p>;
-  if (!fine) return <p style={{ color: 'var(--muted-foreground)' }}>Waiting for the book…</p>;
+  if (!fine) return <Waiting>Waiting for the book…</Waiting>;
   const near = nearBookStats(fine);
   const figures = bookFigures(fine, middle.data, coarse.data);
   if (!near || !figures)

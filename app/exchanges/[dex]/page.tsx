@@ -19,6 +19,7 @@ import {
   statusText,
 } from '@/lib/static/settings-text';
 import { JsonLd } from '../../components/json-ld';
+import { MoreMarkets } from '../../components/more-markets';
 import { NoJs } from '../../components/no-js';
 import { StaticTable } from '../../components/static-table';
 import { ExchangeView } from './exchange-view';
@@ -72,6 +73,10 @@ export default async function ExchangePage({ params }: Params) {
         {page.fullName ? <span style={{ fontWeight: 400 }}> · {page.fullName}</span> : null}
       </h1>
       <ExchangeView dex={page.dex} />
+      <MoreMarkets
+        title="Every perp listed here"
+        links={own.filter((s) => !s.delisted).map((s) => ({ href: s.path, label: s.coin }))}
+      />
       <NoJs live="Open interest, volume, funding and cap use, for the exchange and each of its markets, are live.">
         {dex && (
           <StaticTable

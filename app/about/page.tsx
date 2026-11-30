@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { breadcrumbList } from '@/lib/seo/breadcrumbs';
 import { pageMetadata } from '@/lib/seo/page-metadata';
-import { CONTACT_EMAIL } from '@/lib/site';
+import { CONTACT_EMAIL, X_HANDLE, X_URL } from '@/lib/site';
 import { JsonLd } from '../components/json-ld';
 
 export const metadata: Metadata = pageMetadata({
@@ -40,6 +40,10 @@ export default function AboutPage() {
       <h2>Contact</h2>
       <p>
         Corrections, questions and requests: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        . hlcharts is on X as{' '}
+        <a href={X_URL} rel="me">
+          {X_HANDLE}
+        </a>
         .
       </p>
     </main>

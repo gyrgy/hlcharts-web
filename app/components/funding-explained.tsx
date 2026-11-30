@@ -13,6 +13,7 @@ import { MISSING, pctSigned } from '@/lib/format/format';
 import { useLiveClient } from '@/lib/live/use-live-client';
 import { usePolledInfo } from '@/lib/live/use-polled-info';
 import { impactNotionalUsd } from '@/lib/book/impact-notional';
+import { Waiting } from './waiting';
 
 const PREDICTED_POLL_MS = 60_000;
 
@@ -27,7 +28,7 @@ export function FundingExplained({ coin, dex }: { coin: string; dex: string }) {
   );
   if (!client) return null;
   const row = client.store.perp(coin);
-  if (!row) return <p style={{ color: 'var(--muted-foreground)' }}>Waiting for live data…</p>;
+  if (!row) return <Waiting>Waiting for live data…</Waiting>;
   const d = client.universe.dexes.get(dex);
   const params = fundingParams(dex, coin, {
     interest: d?.assetToFundingInterestRate,

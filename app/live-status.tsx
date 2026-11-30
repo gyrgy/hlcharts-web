@@ -27,7 +27,10 @@ export function LiveStatus() {
       ? { label: 'Could not reach Hyperliquid', tone: 'text-destructive' }
       : TEXT[client.status()];
   return (
-    <span className="grid min-w-0 grid-cols-[minmax(0,max-content)] text-xs sm:text-sm">
+    <span
+      data-nosnippet=""
+      className="grid min-w-0 grid-cols-[minmax(0,max-content)] text-xs sm:text-sm"
+    >
       <span
         aria-hidden
         className="invisible col-start-1 row-start-1 flex items-center gap-1.5 overflow-hidden whitespace-nowrap"
@@ -37,10 +40,7 @@ export function LiveStatus() {
       </span>
       {s && client && (
         <span
-          className={cn(
-            'col-start-1 row-start-1 flex min-w-0 items-center gap-1.5',
-            s.tone
-          )}
+          className={cn('col-start-1 row-start-1 flex min-w-0 items-center gap-1.5', s.tone)}
           title={s.label}
         >
           <span aria-hidden className="relative flex size-2 shrink-0">

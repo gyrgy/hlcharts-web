@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { breadcrumbList } from '@/lib/seo/breadcrumbs';
+import { exchangeIndexable, spotIndexable } from '@/lib/seo/indexable';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 import { JsonLd } from '../components/json-ld';
 import Link from 'next/link';
 import { buildMarkets } from '@/lib/build/build-markets';
 import { perpSettings } from '@/lib/static/perp-settings';
 import { exchangeText, leverageText, marginText } from '@/lib/static/settings-text';
+import { MoreMarkets } from '../components/more-markets';
 import { NoJs } from '../components/no-js';
 import { StaticTable } from '../components/static-table';
 import { MarketsTable } from './markets-table';
@@ -19,7 +21,7 @@ export const metadata: Metadata = pageMetadata({
 
 /** The text is written at build time (for readers and search engines); the numbers load live in the browser. */
 export default async function MarketsPage() {
-  const { perps, spot } = await buildMarkets();
+  const { perps, spot, exchanges } = await buildMarkets();
   const listed = perps.map(perpSettings).filter((s) => !s.delisted);
   return (
     <main>
@@ -33,6 +35,18 @@ export default async function MarketsPage() {
         browser.
       </p>
       <MarketsTable />
+      <MoreMarkets
+        title="Perps by exchange"
+        links={exchanges
+          .filter((e) => exchangeIndexable(e.live, true))
+          .map((e) => ({ href: e.path, label: exchangeText(e.dex) }))}
+      />
+      <MoreMarkets
+        title="Spot pairs"
+        links={spot
+          .filter((p) => spotIndexable(p.volume24h, true))
+          .map((p) => ({ href: p.path, label: `${p.base}/${p.quote}` }))}
+      />
       <NoJs live="Prices, volume, open interest, funding, basis, cost to trade and cap use are live.">
         <StaticTable
           caption="Perpetuals listed on Hyperliquid's main and builder exchanges"
