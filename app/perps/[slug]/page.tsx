@@ -2,7 +2,7 @@
 import { notFound } from 'next/navigation';
 import { MAIN_DEX } from '@/lib/hl/constants';
 import { buildMarkets } from '@/lib/build/build-markets';
-import { perpMetadata, PerpPageView } from '../perp-page-view';
+import { morePerps, perpMetadata, PerpPageView } from '../perp-page-view';
 
 export const dynamicParams = false;
 
@@ -28,5 +28,5 @@ export async function generateMetadata({ params }: Params) {
 export default async function MainPerpPage({ params }: Params) {
   const page = await find((await params).slug);
   if (!page) notFound();
-  return <PerpPageView page={page} />;
+  return <PerpPageView page={page} more={morePerps(page, (await buildMarkets()).perps)} />;
 }

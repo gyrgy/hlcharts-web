@@ -24,7 +24,7 @@ export default async function OpenInterestPage() {
   return (
     <main>
       <JsonLd data={breadcrumbList([{ name: 'Open interest', path: '/open-interest/' }])} />
-      <h1>Open interest</h1>
+      <h1>Hyperliquid open interest</h1>
       <p style={{ maxWidth: '50rem' }}>
         How much is held open on Hyperliquid&apos;s perps right now, on the main exchange and every
         builder exchange: by exchange, by market, against what trades in a day, and against each

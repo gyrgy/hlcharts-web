@@ -24,7 +24,7 @@ export default async function ListingsPage() {
   return (
     <main>
       <JsonLd data={breadcrumbList([{ name: 'Listings', path: '/listings/' }])} />
-      <h1>Listings</h1>
+      <h1>Hyperliquid listings</h1>
       <p style={{ maxWidth: '50rem' }}>
         Every perp listed on Hyperliquid, on the main exchange and every builder exchange, delisted
         ones included, with how each may be traded, and the auction that sells the next listing.

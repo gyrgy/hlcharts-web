@@ -24,7 +24,7 @@ export default async function Home() {
   return (
     <main>
       <JsonLd data={websiteLd()} />
-      <h1>Hyperliquid, live</h1>
+      <h1>Hyperliquid charts and market data, live</h1>
       <p style={{ maxWidth: '50rem' }}>
         Every market on Hyperliquid&apos;s main exchange, its builder exchanges and its spot market,
         with funding against Binance and Bybit, open-interest caps and the cost to trade, straight
@@ -32,7 +32,6 @@ export default async function Home() {
       </p>
       <p style={{ maxWidth: '50rem', color: 'var(--muted-foreground)' }}>
         hlcharts is in early access. Everything here is live from Hyperliquid&apos;s public API.
-        Longer history and new sections arrive in late October.
       </p>
       <HomeLive />
       <NoJs live="Each exchange's totals, the market map, funding against Binance and Bybit, the highest and lowest funding, open-interest caps, prices against their oracles, lending and the busiest markets are live.">

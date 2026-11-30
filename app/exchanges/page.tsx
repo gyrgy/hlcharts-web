@@ -25,7 +25,7 @@ export default async function ExchangesPage() {
   return (
     <main>
       <JsonLd data={breadcrumbList([{ name: 'Exchanges', path: '/exchanges/' }])} />
-      <h1>Exchanges</h1>
+      <h1>Hyperliquid&apos;s exchanges</h1>
       <p style={{ maxWidth: '50rem' }}>
         Hyperliquid runs its own perp exchange and, since HIP-3, lets others deploy theirs on the
         same chain: builder exchanges, each with its own markets, caps and settings. Every one in

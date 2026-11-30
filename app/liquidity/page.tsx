@@ -23,7 +23,7 @@ export default async function LiquidityPage() {
   return (
     <main>
       <JsonLd data={breadcrumbList([{ name: 'Liquidity', path: '/liquidity/' }])} />
-      <h1>Liquidity</h1>
+      <h1>Hyperliquid liquidity and cost to trade</h1>
       <p style={{ maxWidth: '50rem' }}>
         What it costs to trade, market by market: every perp&apos;s impact spread live, and, when
         you ask, each market&apos;s order book read into depth and cost for a trade size you pick,

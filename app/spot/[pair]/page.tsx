@@ -2,8 +2,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { buildMarkets } from '@/lib/build/build-markets';
+import { moreMarkets } from '@/lib/markets/more-markets';
 import { robotsFor, spotIndexable } from '@/lib/seo/indexable';
 import { pageMetadata } from '@/lib/seo/page-metadata';
+import { MoreMarkets } from '../../components/more-markets';
 import { SpotPageView } from '../spot-page-view';
 
 export const dynamicParams = false;
@@ -31,5 +33,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function SpotPage({ params }: Params) {
   const page = await find((await params).pair);
   if (!page) notFound();
-  return <SpotPageView page={page} />;
+  const listed = (await buildMarkets()).spot.filter((s) => spotIndexable(s.volume24h, true));
+  const links = moreMarkets(listed, page.path).map((s) => ({
+    href: s.path,
+    label: `${s.base}/${s.quote}`,
+  }));
+  return (
+    <SpotPageView
+      page={page}
+      more={<MoreMarkets title="More spot pairs on Hyperliquid" links={links} />}
+    />
+  );
 }

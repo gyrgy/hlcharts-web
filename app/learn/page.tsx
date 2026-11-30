@@ -16,7 +16,7 @@ export default function LearnPage() {
   return (
     <main style={{ maxWidth: '50rem' }}>
       <JsonLd data={breadcrumbList([{ name: 'Learn', path: '/learn/' }])} />
-      <h1>Learn</h1>
+      <h1>Hyperliquid terms explained</h1>
       <p>
         The terms behind the numbers on this site, explained in plain words, each with a live chart
         of the market as it is now. Exact definitions of every figure are in the{' '}

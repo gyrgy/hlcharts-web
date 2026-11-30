@@ -68,7 +68,7 @@ export default async function ExchangePage({ params }: Params) {
         <Link href="/exchanges/">Exchanges</Link> ›
       </p>
       <h1>
-        {page.dex === MAIN_DEX ? 'Main exchange' : page.dex}
+        {page.dex === MAIN_DEX ? "Hyperliquid's main exchange" : page.dex}
         {page.fullName ? <span style={{ fontWeight: 400 }}> · {page.fullName}</span> : null}
       </h1>
       <ExchangeView dex={page.dex} />

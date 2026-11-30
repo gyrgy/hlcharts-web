@@ -23,7 +23,7 @@ export default async function FundingPage() {
   return (
     <main>
       <JsonLd data={breadcrumbList([{ name: 'Funding', path: '/funding/' }])} />
-      <h1>Funding</h1>
+      <h1>Hyperliquid funding rates</h1>
       <p style={{ maxWidth: '50rem' }}>
         Funding is an hourly payment between longs and shorts that keeps a perp&apos;s price near
         its oracle price. With no premium, most markets charge longs a small base rate, the interest

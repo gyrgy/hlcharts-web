@@ -5,9 +5,12 @@
  */
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { MAIN_DEX } from '@/lib/hl/constants';
 import { PerpPage } from '@/lib/build/build-markets';
 import { shortAddress } from '@/lib/format/format';
+import { exchangePath } from '@/lib/markets/market-paths';
+import { moreMarkets } from '@/lib/markets/more-markets';
 import { breadcrumbList } from '@/lib/seo/breadcrumbs';
 import { perpIndexable, robotsFor } from '@/lib/seo/indexable';
 import { pageMetadata } from '@/lib/seo/page-metadata';
@@ -23,6 +26,7 @@ import {
   statusText,
 } from '@/lib/static/settings-text';
 import { JsonLd } from '../components/json-ld';
+import { MoreMarkets } from '../components/more-markets';
 import { NoJs } from '../components/no-js';
 import { StaticTable } from '../components/static-table';
 import { PerpLiveHeader } from '../components/perp-live-header';
@@ -50,14 +54,26 @@ export function perpMetadata(page: PerpPage): Metadata {
       ? 'Hyperliquid'
       : `${page.dex?.fullName ?? page.market.dex} (Hyperliquid HIP-3)`;
   return pageMetadata({
-    title: `${coin} perp on ${where}: funding, open interest, depth | hlcharts`,
+    title: `${coin} perp on ${where}: funding rate, open interest, depth | hlcharts`,
     description: `${coin} perpetual on ${where}: live price, funding rate with the next payment, open interest, cost to trade and recent trades, from Hyperliquid's public API.`,
     path: page.path,
     robots: robotsFor(perpIndexable(page.market.isDelisted === true)),
   });
 }
 
-export function PerpPageView({ page }: { page: PerpPage }) {
+/** Plain links to other listed perps of the same exchange. */
+export function morePerps(page: PerpPage, perps: readonly PerpPage[]): ReactNode {
+  const listed = perps.filter((p) => p.market.dex === page.market.dex && !p.market.isDelisted);
+  const links = moreMarkets(listed, page.path).map((p) => ({
+    href: p.path,
+    label: names(p).coin,
+  }));
+  const where =
+    page.market.dex === MAIN_DEX ? 'Hyperliquid' : (page.dex?.fullName ?? page.market.dex);
+  return <MoreMarkets title={`More perps on ${where}`} links={links} />;
+}
+
+export function PerpPageView({ page, more }: { page: PerpPage; more?: ReactNode }) {
   const { market, dex } = page;
   const { coin, venue } = names(page);
   const chartLabel = market.dex === MAIN_DEX ? coin : coin + ' on ' + market.dex;
@@ -76,10 +92,13 @@ export function PerpPageView({ page }: { page: PerpPage }) {
       />
       <p style={{ fontSize: '0.85em' }}>
         <Link href="/markets/">Markets</Link> ›{' '}
-        {market.dex === MAIN_DEX ? 'main exchange' : market.dex}
+        <Link href={exchangePath(market.dex)}>
+          {market.dex === MAIN_DEX ? 'main exchange' : market.dex}
+        </Link>
       </p>
       <h1>
-        {coin} perpetual{market.dex === MAIN_DEX ? '' : ` on ${dex?.fullName ?? market.dex}`}
+        {coin} perpetual on{' '}
+        {market.dex === MAIN_DEX ? 'Hyperliquid' : (dex?.fullName ?? market.dex)}
         {market.isDelisted && (
           <span style={{ fontSize: '0.5em', color: 'var(--muted-foreground)' }}> · delisted</span>
         )}
@@ -129,6 +148,7 @@ export function PerpPageView({ page }: { page: PerpPage }) {
       ) : (
         <TradesTape coin={market.name} />
       )}
+      {more}
       <NoJs
         live={
           market.isDelisted

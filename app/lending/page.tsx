@@ -17,7 +17,7 @@ export default function LendingPage() {
   return (
     <main>
       <JsonLd data={breadcrumbList([{ name: 'Lending', path: '/lending/' }])} />
-      <h1>Lending</h1>
+      <h1>Hyperliquid lending rates</h1>
       <p style={{ maxWidth: '50rem' }}>
         Hyperliquid&apos;s built-in lending market, part of its portfolio margin. Stablecoins are
         supplied to earn interest and borrowed; other tokens are posted as collateral to borrow

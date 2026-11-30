@@ -30,7 +30,7 @@ export default async function ComparePage() {
       <p style={{ fontSize: '0.85em' }}>
         <Link href="/exchanges/">Exchanges</Link> ›
       </p>
-      <h1>Exchanges compared</h1>
+      <h1>Hyperliquid&apos;s builder exchanges compared</h1>
       <p style={{ maxWidth: '50rem' }}>
         The exchanges with live markets side by side, with Hyperliquid&apos;s main exchange as the
         reference: how big each is, how its markets trade right now, how it is set up, and the
