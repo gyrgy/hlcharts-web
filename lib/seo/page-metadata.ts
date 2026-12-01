@@ -19,12 +19,15 @@ export function pageMetadata({
   description,
   path,
   robots,
+  published,
 }: {
   title: string;
   description: string;
   /** The page's address on the site, with its trailing slash ("/funding/"). */
   path: string;
   robots?: Metadata['robots'];
+  /** A post's day, "2026-12-01": its preview is an article's. */
+  published?: string;
 }): Metadata {
   const url = `${SITE_URL}${path}`;
   const image = `${SITE_URL}${OG_IMAGE_PATH}`;
@@ -33,7 +36,7 @@ export function pageMetadata({
     description,
     alternates: { canonical: url },
     openGraph: {
-      type: 'website',
+      ...(published ? { type: 'article', publishedTime: published } : { type: 'website' }),
       siteName: SITE_NAME,
       url,
       title,

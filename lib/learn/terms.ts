@@ -3,6 +3,8 @@
  * explanation can be checked against the market as it is. Dated figures were
  * measured or read on the day they name.
  */
+import { OPEN_INTEREST_POST, postPath } from '../blog/posts';
+
 export type TermChart =
   | 'funding-histogram'
   | 'premium-history'
@@ -113,7 +115,8 @@ export const LEARN_TERMS: LearnTerm[] = [
     chartCaption: 'Open interest now: one block per exchange, one tile per live market.',
     related: [
       { href: '/open-interest/', label: 'Open interest, every perp' },
-      { href: '/methodology/#open-interest', label: 'How it is counted' },
+      { href: postPath(OPEN_INTEREST_POST), label: OPEN_INTEREST_POST.title },
+      { href: '/methodology/#open-interest', label: 'Open interest, defined' },
     ],
   },
   {

@@ -6,7 +6,7 @@ const ALTERNATE_NAMES = ['HL Charts', 'hlcharts.com'];
 /** Square, 180 pixels (scripts/make-icons.mjs). */
 export const LOGO_PATH = '/apple-icon.png';
 const WEBSITE_ID = `${SITE_URL}/#website`;
-const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
 /**
  * The site and the name behind it as schema.org data, on the home page only:

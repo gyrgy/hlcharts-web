@@ -6,6 +6,7 @@
  */
 import Link from 'next/link';
 import { useState } from 'react';
+import { OPEN_INTEREST_POST, postPath } from '@/lib/blog/posts';
 import { MISSING, pct, usdCompact } from '@/lib/format/format';
 import { venueSummary } from '@/lib/home/venue-summary';
 import { MAIN_DEX } from '@/lib/hl/constants';
@@ -233,7 +234,7 @@ export function OiView() {
         <p>
           <b>Open interest</b> is Hyperliquid&apos;s figure × the mark price. It adds longs and
           shorts together, so each open contract counts twice (
-          <Link href="/methodology/#open-interest">how we know</Link>). <b>OI ÷ volume</b> divides
+          <Link href={postPath(OPEN_INTEREST_POST)}>how we know</Link>). <b>OI ÷ volume</b> divides
           it by the last 24 hours&apos; <Link href="/volume/">traded value</Link>, in which each
           trade counts once: at 2×, as much is held open as traded in a day; a rough sign of how
           long positions stay open.

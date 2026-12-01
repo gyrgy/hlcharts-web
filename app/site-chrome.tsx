@@ -58,6 +58,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
         >
           <Link href="/about/">About</Link>
           <Link href="/methodology/">Methodology</Link>
+          <Link href="/blog/">Blog</Link>
           <Link href="/legal/">Legal and privacy</Link>
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           <a href={X_URL} rel="me">

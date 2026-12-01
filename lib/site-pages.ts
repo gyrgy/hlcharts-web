@@ -3,6 +3,8 @@
  * pages), in one list: the header's navigation, the sitemap, llms.txt and the
  * 404 page's address check all read it.
  */
+import { POSTS, postPath } from './blog/posts';
+
 export interface SitePage {
   path: string;
   /** The header link's text; absent for pages not in the header. */
@@ -93,6 +95,12 @@ export const SITE_PAGES: SitePage[] = [
     title: 'Methodology',
     summary: 'How every number on the site is defined, where it comes from, and what can mislead.',
   },
+  {
+    path: '/blog/',
+    title: 'Blog',
+    summary: 'How Hyperliquid data is counted, with the figures and how to check them.',
+  },
+  ...POSTS.map((p) => ({ path: postPath(p), title: p.title, summary: p.summary })),
   {
     path: '/about/',
     title: 'About',
