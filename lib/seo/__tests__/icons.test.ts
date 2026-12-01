@@ -30,6 +30,11 @@ describe('the icon files', () => {
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([180, 180]);
   });
 
+  it('logo.png, the link directories ask for, is 400 pixels square', () => {
+    const png = fs.readFileSync(path.join(APP, '../public/logo.png'));
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([400, 400]);
+  });
+
   it('icon.svg is there', () => {
     expect(fs.readFileSync(path.join(APP, 'icon.svg'), 'utf8')).toContain('<svg');
   });

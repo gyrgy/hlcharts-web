@@ -1,7 +1,8 @@
 /**
  * Draws the icon files browsers and phones ask for from app/icon.svg, the one
  * source: app/favicon.ico (16, 32 and 48 pixels) and app/apple-icon.png (180).
- * Next adds the link tags for all three. Run after changing the SVG and commit
+ * Next adds the link tags for all three. Also public/logo.png (400), the link
+ * that directories of Hyperliquid tools ask for (Alchemy: 400 × 400, 2026-12-01). Run after changing the SVG and commit
  * the results; the site's build does not run it.
  *
  *   node scripts/make-icons.mjs
@@ -15,6 +16,7 @@ import sharp from 'sharp';
 const APP = join(resolve(import.meta.dirname, '..'), 'app');
 const ICO_SIZES = [16, 32, 48];
 const APPLE_SIZE = 180;
+const LOGO_SIZE = 400;
 /** The SVG's own size, in pixels at 72 dots per inch: the density that draws it larger. */
 const SVG_SIZE = 32;
 
@@ -52,4 +54,7 @@ const images = await Promise.all(
 );
 writeFileSync(join(APP, 'favicon.ico'), ico(images));
 writeFileSync(join(APP, 'apple-icon.png'), await png(square, APPLE_SIZE));
-console.log(`favicon.ico (${ICO_SIZES.join(', ')}) and apple-icon.png (${APPLE_SIZE}) written`);
+writeFileSync(join(APP, '../public/logo.png'), await png(square, LOGO_SIZE));
+console.log(
+  `favicon.ico (${ICO_SIZES.join(', ')}), apple-icon.png (${APPLE_SIZE}) and logo.png (${LOGO_SIZE}) written`
+);
