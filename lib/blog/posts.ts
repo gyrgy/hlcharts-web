@@ -27,6 +27,14 @@ export const ANT_POST: Post = {
   date: '2026-12-01',
 };
 
-export const POSTS: Post[] = [ANT_POST, OPEN_INTEREST_POST];
+export const FUNDING_POST: Post = {
+  slug: 'why-hyperliquid-funding-rates-differ-from-binance-and-bybit',
+  title: 'Why Hyperliquid funding rates differ from Binance and Bybit',
+  summary:
+    'One week of funding payments on Hyperliquid, Binance and Bybit for 168 coins: what each paid, the formula they share, the premium, the intervals and the caps.',
+  date: '2026-12-01',
+};
+
+export const POSTS: Post[] = [FUNDING_POST, ANT_POST, OPEN_INTEREST_POST];
 
 export const postPath = (post: Post): string => `/blog/${post.slug}/`;

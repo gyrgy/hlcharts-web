@@ -85,7 +85,7 @@ export const METRICS: Metric[] = [
     name: 'Funding rate',
     what: "The rate longs pay shorts (or shorts pay longs, when negative) at the end of the current hour, as a share of the position's value. Per year is the hourly rate × 24 × 365, not compounded.",
     formula:
-      'rate (8 h) = average premium + clamp(interest − average premium, ± clamp); paid hourly at one eighth; builder exchanges multiply the whole rate by their multiplier; capped at 4% an hour',
+      'rate (8 h) = average premium + clamp(interest − average premium, ± clamp); paid hourly at one eighth; builder exchanges multiply the whole rate by their multiplier; capped at 0.5% an hour',
     source:
       "funding in allDexsAssetCtxs; the formula from Hyperliquid's documentation (funding; HIP-3 deployer actions).",
     refresh: 'Every 15 s.',
@@ -305,6 +305,11 @@ export interface ChangelogEntry {
 
 /** Every definition change, newest first (plan §3.3). */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    date: '2026-12-01',
+    change:
+      'Funding rate: the cap is now 0.5% an hour. Hyperliquid announced lowering it from 4% in September 2026, and its documentation gives 0.5%.',
+  },
   {
     date: '2026-12-01',
     change:

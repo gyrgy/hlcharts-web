@@ -1,5 +1,8 @@
 /** What the columns on /funding mean, on each of its tabs; written at build time. */
 
+import Link from 'next/link';
+import { FUNDING_POST, postPath } from '@/lib/blog/posts';
+
 export function FundingNotes() {
   return (
     <div style={{ fontSize: '0.8em', color: 'var(--muted-foreground)', maxWidth: '50rem' }}>
@@ -15,10 +18,11 @@ export function FundingNotes() {
       </p>
       <p>
         Binance and Bybit: their next predicted rates, divided by their own interval (1, 4 or 8
-        hours), refreshed every minute; missing where they do not list the coin or give no interval.
-        Hyperliquid&apos;s own predicted rate is not a separate column: when checked (2026-10-04) it
-        equalled the current rate on 154 of 178 main-exchange perps and differed only by when each
-        was sampled on the rest.
+        hours), refreshed every minute; missing where they do not list the coin or give no interval
+        (<Link href={postPath(FUNDING_POST)}>why the three differ</Link>). Hyperliquid&apos;s own
+        predicted rate is not a separate column: when checked (2026-10-04) it equalled the current
+        rate on 154 of 178 main-exchange perps and differed only by when each was sampled on the
+        rest.
       </p>
       <p>
         Interest, clamp and multiplier are each exchange&apos;s settings for that market (perpDexs).

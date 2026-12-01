@@ -1,9 +1,9 @@
 /**
  * What a perp's current funding rate says, by Hyperliquid's formula (docs,
- * trading/funding, read 2026-10-04):
+ * trading/funding, read 2026-10-04, the cap 2026-12-01):
  *
  *   rate (8 h) = average premium + clamp(interest − average premium, −clamp, +clamp)
- *   paid hourly at one eighth; capped at 4% an hour.
+ *   paid hourly at one eighth; capped at 0.5% an hour (4% until autumn 2026).
  *
  * Main exchange: interest 0.01% per 8 h, clamp 0.05%. Builder exchanges
  * (HIP-3, docs for-developers/api/hip-3-deployer-actions): per-market interest
@@ -25,7 +25,7 @@ export const BUILDER_CLAMP_8H_DEFAULT = 0.0003;
 /** Inferred, not documented (see above). */
 export const BUILDER_INTEREST_8H_DEFAULT = 0.0001;
 export const BUILDER_MULTIPLIER_DEFAULT = 1;
-export const FUNDING_CAP_HOURLY = 0.04;
+export const FUNDING_CAP_HOURLY = 0.005;
 /**
  * Hourly rates are published rounded to 10 decimal places, so a rate this
  * close (per hour) to the formula's band value IS the band value. A tighter

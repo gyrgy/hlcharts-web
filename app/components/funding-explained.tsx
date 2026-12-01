@@ -115,7 +115,7 @@ export function FundingExplained({ coin, dex }: { coin: string; dex: string }) {
       {compare && <p>{compare}</p>}
       <p style={{ fontSize: '0.8em', color: 'var(--muted-foreground)' }}>
         Formula and parameters: Hyperliquid&apos;s documentation (funding; contract specifications;
-        HIP-3 deployer actions). Funding is capped at 4% an hour.
+        HIP-3 deployer actions). Funding is capped at 0.5% an hour.
       </p>
     </section>
   );
