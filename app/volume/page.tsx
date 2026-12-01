@@ -10,7 +10,7 @@ import { StaticTable } from '../components/static-table';
 import { VolumeView } from './volume-view';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Hyperliquid volume, last 24 hours: every perp, spot pair and exchange | hlcharts',
+  title: 'Hyperliquid volume over the last 24 hours, live | hlcharts',
   description:
     "Hyperliquid's trading volume over the last 24 hours, live: perps and spot in total, each builder exchange's share, and every market against its open interest.",
   path: '/volume/',

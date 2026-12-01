@@ -12,7 +12,7 @@ import { StaticTable } from '../components/static-table';
 import { ListingsView } from './listings-view';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Hyperliquid listings: every perp on every exchange, and the listing auction | hlcharts',
+  title: 'Hyperliquid listings and the listing auction, live | hlcharts',
   description:
     "Every perp listed on Hyperliquid's main exchange and builder exchanges, delisted ones included: leverage tiers, margin rules, fee settings, markets at their cap, and the live perp listing auction.",
   path: '/listings/',
