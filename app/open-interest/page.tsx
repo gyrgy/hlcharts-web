@@ -8,6 +8,7 @@ import { perpSettings } from '@/lib/static/perp-settings';
 import { capText, exchangeText } from '@/lib/static/settings-text';
 import { NoJs } from '../components/no-js';
 import { StaticTable } from '../components/static-table';
+import { OiNotes } from './oi-notes';
 import { OiView } from './oi-view';
 
 export const metadata: Metadata = pageMetadata({
@@ -30,7 +31,7 @@ export default async function OpenInterestPage() {
         builder exchange: by exchange, by market, against what trades in a day, and against each
         market&apos;s cap. Live from Hyperliquid&apos;s public API.
       </p>
-      <OiView />
+      <OiView notes={<OiNotes />} />
       <NoJs live="Open interest by exchange and market, the map of it, its ratio to 24-hour volume and how full each cap is are live.">
         <StaticTable
           caption="Exchanges with live perps"

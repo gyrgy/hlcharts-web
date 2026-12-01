@@ -5,8 +5,7 @@
  * market's cap is.
  */
 import Link from 'next/link';
-import { useState } from 'react';
-import { OPEN_INTEREST_POST, postPath } from '@/lib/blog/posts';
+import { type ReactNode, useState } from 'react';
 import { MISSING, pct, usdCompact } from '@/lib/format/format';
 import { venueSummary } from '@/lib/home/venue-summary';
 import { MAIN_DEX } from '@/lib/hl/constants';
@@ -14,6 +13,7 @@ import { sortBy } from '@/lib/markets/sort-by';
 import { useMarketRows } from '@/lib/markets/use-market-rows';
 import { NEAR_CAP } from '@/lib/oi/near-cap';
 import { oiBoard, OiRow } from '@/lib/oi/oi-board';
+import { NotReady } from '../components/not-ready';
 import { OiTreemap } from '../components/oi-treemap';
 import { Problem } from '../components/problem';
 import { tableBox } from '../components/table-box';
@@ -77,13 +77,23 @@ const COLUMNS: Column[] = [
   },
 ];
 
-export function OiView() {
+export function OiView({ notes }: { notes: ReactNode }) {
   const { client, rows, ready, startError } = useMarketRows();
   const [exchange, setExchange] = useState<string | null>(null);
   const [sort, setSort] = useState<{ id: string; desc: boolean }>({ id: 'oi', desc: true });
-  if (!client) return null;
-  if (startError) return <Problem>Could not reach Hyperliquid: {startError}</Problem>;
-  if (!ready) return <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>;
+  if (!client) return <NotReady notes={notes} />;
+  if (startError)
+    return (
+      <NotReady notes={notes}>
+        <Problem>Could not reach Hyperliquid: {startError}</Problem>
+      </NotReady>
+    );
+  if (!ready)
+    return (
+      <NotReady notes={notes}>
+        <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>
+      </NotReady>
+    );
 
   const board = oiBoard(rows, client.universe.dexes);
   const venues = client.universe.liveDexes();
@@ -230,24 +240,7 @@ export function OiView() {
           </tbody>
         </table>
       </div>
-      <div style={{ fontSize: '0.8em', color: 'var(--muted-foreground)', maxWidth: '50rem' }}>
-        <p>
-          <b>Open interest</b> is Hyperliquid&apos;s figure × the mark price. It adds longs and
-          shorts together, so each open contract counts twice (
-          <Link href={postPath(OPEN_INTEREST_POST)}>how we know</Link>). <b>OI ÷ volume</b> divides
-          it by the last 24 hours&apos; <Link href="/volume/">traded value</Link>, in which each
-          trade counts once: at 2×, as much is held open as traded in a day; a rough sign of how
-          long positions stay open.
-        </p>
-        <p>
-          <b>Caps.</b> Each builder exchange caps every market&apos;s open interest in dollars
-          (Hyperliquid&apos;s documentation: &quot;sum of absolute position size times mark
-          price&quot;, so longs and shorts together, as open interest is counted), and its total
-          too. Cap use is open interest ÷ the cap. The main exchange does not publish its caps; it
-          lists the markets at their cap, and that list includes delisted markets, which are left
-          out here.
-        </p>
-      </div>
+      {notes}
     </>
   );
 }

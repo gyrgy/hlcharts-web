@@ -19,6 +19,14 @@ export const OPEN_INTEREST_POST: Post = {
   date: '2026-12-01',
 };
 
-export const POSTS: Post[] = [OPEN_INTEREST_POST];
+export const ANT_POST: Post = {
+  slug: 'how-anthropic-traded-on-hyperliquid-before-its-ipo',
+  title: 'How Anthropic traded on Hyperliquid before its IPO',
+  summary:
+    "A perp on Anthropic traded on Hyperliquid for 24 days before the Nasdaq listing. Its prices next to Nasdaq's, and why one company has a price of 110 and of 1,950.",
+  date: '2026-12-01',
+};
+
+export const POSTS: Post[] = [ANT_POST, OPEN_INTEREST_POST];
 
 export const postPath = (post: Post): string => `/blog/${post.slug}/`;

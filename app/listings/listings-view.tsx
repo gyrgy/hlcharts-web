@@ -6,6 +6,7 @@
  * Lists refresh every 5 minutes.
  */
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { MISSING } from '@/lib/format/format';
 import { INFO, MAIN_DEX } from '@/lib/hl/constants';
 import { PerpDeployAuctionStatus, PerpDex, PerpMetaWithCollateral } from '@/lib/hl/types';
@@ -14,6 +15,7 @@ import { ExchangeListing, listings, MarginRule } from '@/lib/listings/listings';
 import { tiersText } from '@/lib/listings/tiers-text';
 import { useLiveClient } from '@/lib/live/use-live-client';
 import { usePolledInfo } from '@/lib/live/use-polled-info';
+import { NotReady } from '../components/not-ready';
 import { Problem } from '../components/problem';
 import { tableBox } from '../components/table-box';
 import { Waiting } from '../components/waiting';
@@ -99,7 +101,7 @@ function Exchange({ e }: { e: ExchangeListing }) {
   );
 }
 
-export function ListingsView() {
+export function ListingsView({ notes }: { notes: ReactNode }) {
   const { client } = useLiveClient();
   const dexes = usePolledInfo<(PerpDex | null)[]>(
     client,
@@ -121,13 +123,17 @@ export function ListingsView() {
     { type: INFO.perpDeployAuctionStatus },
     LISTINGS_POLL_MS
   );
-  if (!client) return null;
+  if (!client) return <NotReady notes={notes} />;
   const error = dexes.error || metas.error;
   if (!dexes.data || !metas.data) {
-    return error ? (
-      <Problem>Could not load Hyperliquid&apos;s market lists: {error}</Problem>
-    ) : (
-      <Waiting>Loading the market lists…</Waiting>
+    return (
+      <NotReady notes={notes}>
+        {error ? (
+          <Problem>Could not load Hyperliquid&apos;s market lists: {error}</Problem>
+        ) : (
+          <Waiting>Loading the market lists…</Waiting>
+        )}
+      </NotReady>
     );
   }
 
@@ -135,12 +141,14 @@ export function ListingsView() {
   try {
     exchanges = listings(dexes.data, metas.data, new Set(atCap.data ?? []));
   } catch (e) {
-    return <Problem>Hyperliquid&apos;s lists did not line up: {String(e)}</Problem>;
+    return (
+      <NotReady notes={notes}>
+        <Problem>Hyperliquid&apos;s lists did not line up: {String(e)}</Problem>
+      </NotReady>
+    );
   }
   const now = Date.now();
   const a = auction.data ? auctionView(auction.data, now) : null;
-  const atCapDelisted =
-    (atCap.data ?? []).length - exchanges[0].markets.filter((m) => m.atCap).length;
   const td = { padding: '0.2rem 0.6rem', textAlign: 'right' as const };
   const live = (e: ExchangeListing) => e.markets.filter((m) => !m.delisted);
 
@@ -225,11 +233,12 @@ export function ListingsView() {
               last refresh: {hype(a.currentGas)}.
             </p>
           )}
-          <p style={{ fontSize: '0.85em', color: 'var(--muted-foreground)' }}>
-            {a.onLine || a.state !== 'running'
-              ? `A Dutch auction for the right to list one more perp, shared by all builder exchanges: the price, in HYPE, falls in a straight line for 31 hours to ${hype(a.floorGas)}; the first to pay it gets the listing. Each auction starts at twice the last sale price, or at ${hype(a.floorGas)} if the last one found no buyer (Hyperliquid's documentation, HIP-1 and HIP-3).`
-              : "Hyperliquid's price is not where its documented rule (a straight fall to 500 HYPE over 31 hours) puts it, so it is shown as reported, without the explanation."}
-          </p>
+          {a.state === 'running' && !a.onLine && (
+            <p style={{ fontSize: '0.85em', color: 'var(--muted-foreground)' }}>
+              Hyperliquid&apos;s price is not where its documented rule (below) puts it, so it is
+              shown as reported.
+            </p>
+          )}
         </div>
       )}
 
@@ -237,34 +246,7 @@ export function ListingsView() {
       {exchanges.map((e) => (
         <Exchange key={e.dex} e={e} />
       ))}
-      <div style={{ fontSize: '0.8em', color: 'var(--muted-foreground)', maxWidth: '50rem' }}>
-        <p>
-          Markets are in Hyperliquid&apos;s own order. <b>Leverage</b>: the most a position may use,
-          lower for larger positions where the market has tiers (position value in USDC, from
-          Hyperliquid&apos;s margin tiers). <b>Margin</b>: &quot;isolated only&quot; means a
-          position cannot share margin with others; &quot;margin locked&quot; means, in addition,
-          margin cannot be taken out of an open position.
-        </p>
-        <p>
-          <b>At cap</b>: on the main exchange, the markets Hyperliquid lists at their open-interest
-          cap
-          {atCapDelisted > 0
-            ? `; its list also holds ${atCapDelisted} delisted market${atCapDelisted > 1 ? 's' : ''}, not marked here`
-            : ''}
-          . Builder exchanges&apos; caps and how full they are:{' '}
-          <Link href="/open-interest/">open interest</Link>.
-        </p>
-        <p>
-          <b>Growth mode</b> and <b>fee scale</b> are fee settings each builder exchange chooses per
-          market (the scale sets the deployer&apos;s share of fees). Hyperliquid&apos;s two
-          documentation pages describe growth mode&apos;s effect on that range differently, so the
-          settings are shown as they are, without a reading of what they cost a trader.
-        </p>
-        <p>
-          Spot: {client.universe.spot.length} pairs listed; their figures are on{' '}
-          <Link href="/markets/">Markets → Spot</Link>.
-        </p>
-      </div>
+      {notes}
     </>
   );
 }

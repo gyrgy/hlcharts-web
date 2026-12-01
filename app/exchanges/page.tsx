@@ -10,6 +10,7 @@ import { exchangeDex } from '@/lib/static/exchange-dex';
 import { exchangeText } from '@/lib/static/settings-text';
 import { NoJs } from '../components/no-js';
 import { StaticTable } from '../components/static-table';
+import { ExchangesNotes } from './exchanges-notes';
 import { ExchangesView } from './exchanges-view';
 
 export const metadata: Metadata = pageMetadata({
@@ -32,7 +33,7 @@ export default async function ExchangesPage() {
         Hyperliquid&apos;s list, live, including those whose markets have all been delisted.{' '}
         <Link href="/exchanges/compare/">Compare them side by side</Link>.
       </p>
-      <ExchangesView />
+      <ExchangesView notes={<ExchangesNotes />} />
       <NoJs live="Each exchange's markets, open interest, volume, share and cap use are live.">
         <StaticTable
           caption="Every perp exchange in Hyperliquid's list"

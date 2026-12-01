@@ -5,7 +5,7 @@
  * feed, no request of its own); lib/volume says what is counted.
  */
 import Link from 'next/link';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { MISSING, pct, usdCompact } from '@/lib/format/format';
 import { MAIN_DEX } from '@/lib/hl/constants';
 import { SPOT_VENUE } from '@/lib/markets/build-spot-rows';
@@ -18,6 +18,7 @@ import { shareText } from '@/lib/volume/share-text';
 import { volumeBoard, VolumeRow } from '@/lib/volume/volume-board';
 import { BUSIEST_COUNT, volumeTotals } from '@/lib/volume/volume-totals';
 import { volumeVenues } from '@/lib/volume/volume-venues';
+import { NotReady } from '../components/not-ready';
 import { Problem } from '../components/problem';
 import { tableBox } from '../components/table-box';
 import { Waiting } from '../components/waiting';
@@ -72,13 +73,23 @@ const COLUMNS: Column[] = [
   },
 ];
 
-export function VolumeView() {
+export function VolumeView({ notes }: { notes: ReactNode }) {
   const { client, rows, ready, startError, spotError } = useMarketRows();
   const [venue, setVenue] = useState<string | null>(null);
   const [sort, setSort] = useState<{ id: string; desc: boolean }>({ id: 'volume', desc: true });
-  if (!client) return null;
-  if (startError) return <Problem>Could not reach Hyperliquid: {startError}</Problem>;
-  if (!ready) return <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>;
+  if (!client) return <NotReady notes={notes} />;
+  if (startError)
+    return (
+      <NotReady notes={notes}>
+        <Problem>Could not reach Hyperliquid: {startError}</Problem>
+      </NotReady>
+    );
+  if (!ready)
+    return (
+      <NotReady notes={notes}>
+        <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>
+      </NotReady>
+    );
 
   const left = notCounted(
     client.universe.liveDexes(),
@@ -240,6 +251,7 @@ export function VolumeView() {
           </tbody>
         </table>
       </div>
+      {notes}
     </>
   );
 }

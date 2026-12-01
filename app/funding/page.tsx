@@ -8,6 +8,7 @@ import { perpSettings } from '@/lib/static/perp-settings';
 import { clampText, exchangeText, interestText, multiplierText } from '@/lib/static/settings-text';
 import { NoJs } from '../components/no-js';
 import { StaticTable } from '../components/static-table';
+import { FundingNotes } from './funding-notes';
 import { FundingView } from './funding-view';
 
 export const metadata: Metadata = pageMetadata({
@@ -32,7 +33,7 @@ export default async function FundingPage() {
         exchanges, live. Each market&apos;s page breaks its rate into its parts and shows its
         history.
       </p>
-      <FundingView />
+      <FundingView notes={<FundingNotes />} />
       <NoJs live="Each perp's funding rate this hour, what sets it, the premium, Binance's and Bybit's rates, the spread of rates across markets and the history chart are live.">
         <StaticTable
           caption="Funding parameters of every listed perp, per 8 hours (* = a default Hyperliquid does not publish, inferred from live rates)"

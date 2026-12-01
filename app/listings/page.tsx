@@ -9,6 +9,7 @@ import { perpSettings } from '@/lib/static/perp-settings';
 import { exchangeText, leverageText, marginText, statusText } from '@/lib/static/settings-text';
 import { NoJs } from '../components/no-js';
 import { StaticTable } from '../components/static-table';
+import { ListingsNotes } from './listings-notes';
 import { ListingsView } from './listings-view';
 
 export const metadata: Metadata = pageMetadata({
@@ -30,7 +31,7 @@ export default async function ListingsPage() {
         ones included, with how each may be traded, and the auction that sells the next listing.
         Live from Hyperliquid&apos;s public API.
       </p>
-      <ListingsView />
+      <ListingsView notes={<ListingsNotes />} />
       <NoJs live="Leverage tiers, markets at their cap and the listing auction are live.">
         <StaticTable
           caption="Every perp in Hyperliquid's market list, delisted ones included"

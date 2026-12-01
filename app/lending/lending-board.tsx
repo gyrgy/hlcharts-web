@@ -4,6 +4,7 @@
  * the stablecoin and collateral totals, and the rates explained from the
  * documented formula for each stablecoin whose live rates follow it.
  */
+import type { ReactNode } from 'react';
 import { INFO } from '@/lib/hl/constants';
 import { AllBorrowLendReserveStates } from '@/lib/hl/types';
 import { amountCompact, MISSING, pct, usdCompact } from '@/lib/format/format';
@@ -18,6 +19,7 @@ import {
 } from '@/lib/lending/rate-model';
 import { useLiveClient } from '@/lib/live/use-live-client';
 import { usePolledInfo } from '@/lib/live/use-polled-info';
+import { NotReady } from '../components/not-ready';
 import { Problem } from '../components/problem';
 import { RateCurveChart } from '../components/rate-curve-chart';
 import { tableBox } from '../components/table-box';
@@ -60,19 +62,26 @@ function Explained({ r }: { r: LendingRow }) {
   );
 }
 
-export function LendingBoard() {
+/** About the table's height: a row per token. */
+const ROOM = '21.5rem';
+
+export function LendingBoard({ notes }: { notes: ReactNode }) {
   const { client } = useLiveClient();
   const reply = usePolledInfo<AllBorrowLendReserveStates>(
     client,
     { type: INFO.allBorrowLendReserveStates },
     LENDING_POLL_MS
   );
-  if (!client) return null;
+  if (!client) return <NotReady notes={notes} room={ROOM} />;
   if (!reply.data) {
-    return reply.error ? (
-      <Problem>Could not load the lending market: {reply.error}</Problem>
-    ) : (
-      <Waiting>Loading the lending market…</Waiting>
+    return (
+      <NotReady notes={notes} room={ROOM}>
+        {reply.error ? (
+          <Problem>Could not load the lending market: {reply.error}</Problem>
+        ) : (
+          <Waiting>Loading the lending market…</Waiting>
+        )}
+      </NotReady>
     );
   }
 
@@ -141,35 +150,7 @@ export function LendingBoard() {
           </tbody>
         </table>
       </div>
-      <p style={{ ...small, maxWidth: '50rem' }}>
-        Every token in Hyperliquid&apos;s lending reply, refreshed every minute. Dollar values use
-        the reply&apos;s oracle price. &quot;Lent out&quot; is utilization: borrowed ÷ supplied. LTV
-        is the share of a collateral token&apos;s value that can be borrowed against it; the
-        stablecoins have none. Rates are per year.
-      </p>
-
-      <h2>How the rates are set</h2>
-      <p
-        style={{
-          fontFamily: 'ui-monospace, monospace',
-          fontSize: '0.9em',
-          background: 'var(--muted)',
-          padding: '0.5rem',
-          maxWidth: '50rem',
-        }}
-      >
-        borrow rate = {pct(BORROW_BASE, 0)} + {BORROW_SLOPE} × max(0, utilization − {pct(KINK, 0)})
-        <br />
-        supply rate = borrow rate × utilization × {SUPPLIER_SHARE}
-      </p>
-      <p style={{ maxWidth: '50rem' }}>
-        Borrowing a stablecoin costs a flat {pct(BORROW_BASE, 0)} a year until {pct(KINK, 0)} of it
-        is lent out, then climbs steeply, to {pct(borrowRateModel(1), 0)} a year when everything is
-        lent. Suppliers receive the interest borrowers pay, spread over everything supplied, less
-        the {pct(1 - SUPPLIER_SHARE, 0)} Hyperliquid keeps &quot;as a buffer for future
-        liquidations&quot;. Source: Hyperliquid&apos;s documentation (portfolio margin), which gives
-        this formula for stablecoins only.
-      </p>
+      {notes}
       {onModel.length > 0 && (
         <>
           <ul style={{ maxWidth: '50rem' }}>
@@ -186,10 +167,6 @@ export function LendingBoard() {
           the documented formula right now, so they are shown as reported and not explained here.
         </Problem>
       )}
-      <p style={{ ...small, maxWidth: '50rem' }}>
-        This page shows the market as a whole. No account&apos;s lending, borrowing or health is
-        shown.
-      </p>
     </>
   );
 }

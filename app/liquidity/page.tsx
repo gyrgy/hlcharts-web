@@ -8,6 +8,7 @@ import { perpSettings } from '@/lib/static/perp-settings';
 import { exchangeText, impactSizeText } from '@/lib/static/settings-text';
 import { NoJs } from '../components/no-js';
 import { StaticTable } from '../components/static-table';
+import { LiquidityNotes } from './liquidity-notes';
 import { LiquidityView } from './liquidity-view';
 
 export const metadata: Metadata = pageMetadata({
@@ -30,7 +31,7 @@ export default async function LiquidityPage() {
         on the main exchange, the builder exchanges and spot. Live from Hyperliquid&apos;s public
         API.
       </p>
-      <LiquidityView />
+      <LiquidityView notes={<LiquidityNotes />} />
       <NoJs live="Impact spreads, volume, and the spread, depth and cost read from each order book are live.">
         <StaticTable
           caption="The trade size Hyperliquid measures each listed perp's impact spread at"

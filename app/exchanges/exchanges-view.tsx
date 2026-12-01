@@ -5,18 +5,22 @@
  * builder-exchange open interest, exchange-wide cap use and the deployer.
  */
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { exchangeSummaries } from '@/lib/exchanges/exchange-summaries';
 import { useExchangeListings } from '@/lib/exchanges/use-exchange-listings';
 import { useTotalCaps } from '@/lib/exchanges/use-total-caps';
 import { MISSING, pct, shortAddress, usdCompact } from '@/lib/format/format';
 import { MAIN_DEX } from '@/lib/hl/constants';
 import { useMarketRows } from '@/lib/markets/use-market-rows';
-import { NEAR_CAP } from '@/lib/oi/near-cap';
+import { NotReady } from '../components/not-ready';
 import { Problem } from '../components/problem';
 import { tableBox } from '../components/table-box';
 import { Waiting } from '../components/waiting';
 
-export function ExchangesView() {
+/** About the table's height: a row per exchange. */
+const ROOM = '24rem';
+
+export function ExchangesView({ notes }: { notes: ReactNode }) {
   const { client, rows, ready } = useMarketRows();
   const { exchanges, error } = useExchangeListings(client);
   const liveBuilders = (exchanges ?? []).filter((e) => e.dex !== MAIN_DEX && e.live > 0);
@@ -24,12 +28,16 @@ export function ExchangesView() {
     client,
     liveBuilders.map((e) => e.dex)
   );
-  if (!client) return null;
+  if (!client) return <NotReady notes={notes} room={ROOM} />;
   if (!exchanges) {
-    return error ? (
-      <Problem>Could not load Hyperliquid&apos;s exchange lists: {error}</Problem>
-    ) : (
-      <Waiting>Loading the exchange lists…</Waiting>
+    return (
+      <NotReady notes={notes} room={ROOM}>
+        {error ? (
+          <Problem>Could not load Hyperliquid&apos;s exchange lists: {error}</Problem>
+        ) : (
+          <Waiting>Loading the exchange lists…</Waiting>
+        )}
+      </NotReady>
     );
   }
   const summaries = exchangeSummaries(exchanges, ready ? rows : [], totals.caps);
@@ -129,24 +137,7 @@ export function ExchangesView() {
           </tbody>
         </table>
       </div>
-      <div style={{ fontSize: '0.8em', color: 'var(--muted-foreground)', maxWidth: '50rem' }}>
-        <p>
-          Figures are summed over each exchange&apos;s live markets. <b>Of builder OI</b>: share of
-          all builder-exchange open interest. <b>Exchange cap</b>: the cap a builder exchange sets
-          on its total open interest, in dollars; <b>cap use</b> is its open interest (longs and
-          shorts together, as the cap counts) against that cap, as on{' '}
-          <Link href="/open-interest/">open interest</Link>. Caps are shown for exchanges with live
-          markets. <b>At or near cap</b>: on the main exchange, markets Hyperliquid lists at their
-          cap; on builder exchanges, markets at {pct(NEAR_CAP, 0)} or more of their own cap.{' '}
-          <b>Growth mode</b>: live markets with it on (a fee setting; see{' '}
-          <Link href="/listings/">listings</Link>).
-        </p>
-        <p>
-          <b>Deployer</b>: the address that created the exchange; &quot;also&quot; names other
-          exchanges created by the same address. Addresses are Hyperliquid&apos;s public data; we do
-          not link them to anyone.
-        </p>
-      </div>
+      {notes}
     </>
   );
 }
