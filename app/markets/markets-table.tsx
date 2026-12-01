@@ -68,7 +68,7 @@ const COLUMNS: Column[] = [
   {
     key: 'oiUsd',
     label: 'Open interest',
-    title: 'Open interest in dollars (contracts × mark)',
+    title: 'Open interest in dollars (contracts × mark, longs and shorts together)',
     tabs: PERPS,
     cell: (r) => usdCompact(r.oiUsd),
   },

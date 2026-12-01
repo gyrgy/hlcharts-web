@@ -41,6 +41,13 @@ export const SITE_PAGES: SitePage[] = [
     summary: "Open interest by exchange and market, against volume and against each market's cap.",
   },
   {
+    path: '/volume/',
+    nav: 'Volume',
+    title: 'Volume',
+    summary:
+      'Volume over the last 24 hours, in total, by exchange and by market, against open interest.',
+  },
+  {
     path: '/liquidity/',
     nav: 'Liquidity',
     title: 'Liquidity',

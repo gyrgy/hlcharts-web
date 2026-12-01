@@ -2,7 +2,8 @@
  * The `/open-interest` board (plan §3.3): every live perp with its share of its
  * exchange's open interest, open interest against 24 h volume, and, on builder
  * exchanges, its cap. Caps are notional, in USD (docs: HIP-3 deployer actions,
- * "notional (sum of absolute position size times mark price)"); `perpDexs` and
+ * "notional (sum of absolute position size times mark price)", so longs and shorts
+ * together, as openInterest counts them: checked 2026-12-01); `perpDexs` and
  * `perpDexLimits` gave identical per-market caps on all 10 exchanges
  * (2026-10-04). The main exchange publishes no per-market cap.
  */

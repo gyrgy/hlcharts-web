@@ -34,7 +34,7 @@ const COLUMNS: Column[] = [
   {
     id: 'oi',
     label: 'Open interest',
-    title: 'Contracts open (one side) × mark price',
+    title: 'Contracts open, longs and shorts together, × mark price',
     value: (r) => r.oiUsd,
     show: (r) => usdCompact(r.oiUsd),
   },
@@ -109,6 +109,12 @@ export function OiView() {
 
   return (
     <>
+      <p style={{ fontSize: '1.05em', maxWidth: '50rem' }}>
+        <b>{usdCompact(totalOi)}</b> open on Hyperliquid&apos;s perps, longs and shorts added
+        together as Hyperliquid counts it; counting each contract once,{' '}
+        <b>{usdCompact(totalOi / 2)}</b>.
+      </p>
+
       <h2>By exchange</h2>
       <div {...tableBox()}>
         <table
@@ -225,18 +231,20 @@ export function OiView() {
       </div>
       <div style={{ fontSize: '0.8em', color: 'var(--muted-foreground)', maxWidth: '50rem' }}>
         <p>
-          <b>Open interest</b> is the contracts open on one side (every long has a short) × the mark
-          price. <b>OI ÷ volume</b> divides it by the last 24 hours&apos; traded value: above 1×,
-          more is held open than traded in a day; a rough sign of how long positions stay open.
+          <b>Open interest</b> is Hyperliquid&apos;s figure × the mark price. It adds longs and
+          shorts together, so each open contract counts twice (
+          <Link href="/methodology/#open-interest">how we know</Link>). <b>OI ÷ volume</b> divides
+          it by the last 24 hours&apos; <Link href="/volume/">traded value</Link>, in which each
+          trade counts once: at 2×, as much is held open as traded in a day; a rough sign of how
+          long positions stay open.
         </p>
         <p>
           <b>Caps.</b> Each builder exchange caps every market&apos;s open interest in dollars
-          (Hyperliquid&apos;s documentation: notional, position size × mark price), and its total
-          too. Cap use here is the one-sided open interest above ÷ the cap. That the cap counts one
-          side is our reading of live data, not the documentation: counted that way no market was
-          over its cap when checked (highest 85%, 2026-10-04), while counting both sides would have
-          put six over. The main exchange does not publish its caps; it lists the markets at their
-          cap, and that list includes delisted markets, which are left out here.
+          (Hyperliquid&apos;s documentation: &quot;sum of absolute position size times mark
+          price&quot;, so longs and shorts together, as open interest is counted), and its total
+          too. Cap use is open interest ÷ the cap. The main exchange does not publish its caps; it
+          lists the markets at their cap, and that list includes delisted markets, which are left
+          out here.
         </p>
       </div>
     </>

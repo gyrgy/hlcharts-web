@@ -133,8 +133,8 @@ export function ExchangesView() {
         <p>
           Figures are summed over each exchange&apos;s live markets. <b>Of builder OI</b>: share of
           all builder-exchange open interest. <b>Exchange cap</b>: the cap a builder exchange sets
-          on its total open interest, in dollars; <b>cap use</b> is its open interest (one side, as
-          Hyperliquid reports it) against that cap, our reading of live data as on{' '}
+          on its total open interest, in dollars; <b>cap use</b> is its open interest (longs and
+          shorts together, as the cap counts) against that cap, as on{' '}
           <Link href="/open-interest/">open interest</Link>. Caps are shown for exchanges with live
           markets. <b>At or near cap</b>: on the main exchange, markets Hyperliquid lists at their
           cap; on builder exchanges, markets at {pct(NEAR_CAP, 0)} or more of their own cap.{' '}

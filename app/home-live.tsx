@@ -134,8 +134,9 @@ export function HomeLive() {
       </div>
       {spotError && <Problem level="warning">Spot data: {spotError}</Problem>}
       <p style={{ fontSize: '0.75em', color: 'var(--muted-foreground)', marginTop: 0 }}>
-        Open interest: contracts × mark price, summed over a venue&apos;s live markets. Volume:
-        traded value over the last 24 hours; for spot, pairs quoted in USDC only (nearly all of it).{' '}
+        Open interest: contracts × mark price, longs and shorts together as Hyperliquid counts them,
+        summed over a venue&apos;s live markets. Volume: traded value over the last 24 hours; for
+        spot, pairs quoted in USDC only (nearly all of it).{' '}
         <Link href="/methodology/#venue-totals">How these are counted</Link>.
       </p>
       <h2>Market map</h2>
@@ -247,7 +248,8 @@ export function HomeLive() {
         </table>
       </div>
       <p style={{ fontSize: '0.85em' }}>
-        Sorted by 24-hour volume. <Link href="/markets/">All markets →</Link>
+        Sorted by 24-hour volume. <Link href="/volume/">All volume →</Link> ·{' '}
+        <Link href="/markets/">All markets →</Link>
       </p>
     </>
   );

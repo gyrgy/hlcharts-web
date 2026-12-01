@@ -20,6 +20,18 @@ describe('methodology', () => {
     expect(ids).not.toContain('changelog');
   });
 
+  it('never calls open interest one side of the market: Hyperliquid adds both (2026-12-01)', () => {
+    const web = path.join(__dirname, '../../..');
+    const claim = /one[- ]sided? open interest|open on one side|\(one side|one side of the market/i;
+    const wrong = [path.join(web, 'app'), path.join(web, 'lib')]
+      .flatMap(pageFiles)
+      .filter((f) => !f.includes('__tests__') && claim.test(fs.readFileSync(f, 'utf8')));
+    expect(wrong).toEqual([]);
+    expect(METRICS.find((m) => m.id === 'open-interest')?.what).toContain(
+      'longs and shorts together'
+    );
+  });
+
   it('keeps the changelog newest first, with real dates', () => {
     for (const e of CHANGELOG)
       expect(new Date(`${e.date}T00:00:00Z`).toISOString().slice(0, 10)).toBe(e.date);

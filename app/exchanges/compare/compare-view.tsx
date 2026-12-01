@@ -229,8 +229,8 @@ export function CompareView() {
         <Link href="/exchanges/">exchanges</Link>). Medians over each exchange&apos;s live markets,
         so one odd market does not decide the figure. The impact spread is measured at $20,000 or
         $6,000 on the main exchange and at a size builder exchanges do not publish, so the
-        comparison is close, not exact. Cap use is one-sided open interest against the
-        exchange&apos;s cap, as on <Link href="/open-interest/">open interest</Link>.
+        comparison is close, not exact. Cap use is open interest against the exchange&apos;s cap, as
+        on <Link href="/open-interest/">open interest</Link>.
       </p>
 
       <h2>The same asset on several exchanges</h2>

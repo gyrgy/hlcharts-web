@@ -2,8 +2,8 @@
  * `/exchanges` (plan §3.3): one row per exchange in perpDexs, live figures
  * summed over its live markets. Exchanges with no live market stay, with
  * zeros. Builder exchanges also get their share of all builder-exchange open
- * interest, their exchange-wide cap and how full it is (one-sided open
- * interest, as on /open-interest), and the other exchanges run from the same
+ * interest, their exchange-wide cap and how full it is (open
+ * interest as on /open-interest), and the other exchanges run from the same
  * deployer address.
  */
 import { MAIN_DEX } from '../hl/constants';

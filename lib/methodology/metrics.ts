@@ -69,13 +69,14 @@ export const METRICS: Metric[] = [
   {
     id: 'open-interest',
     name: 'Open interest',
-    what: "The value of a perp's open contracts: Hyperliquid's open-interest figure, in contracts, times the mark price.",
+    what: "The value of a perp's open positions: Hyperliquid's open-interest figure, in contracts, times the mark price. The figure adds longs and shorts together, so each open contract counts twice; counted once, it is half.",
     formula: 'openInterest × mark price',
     source: 'openInterest in allDexsAssetCtxs.',
     refresh: 'Every 15 s.',
     span: 'Now.',
     traps: [
-      'We read the figure as one side of the market: every long has a short, and each pair is counted once. The evidence is the caps (see cap use): read this way no market is over its cap; counting both sides would put six over (2026-10-04).',
+      "That it adds both sides is our finding; Hyperliquid's documentation of the figure does not say. Longs always equal shorts, so a sum of the two is an even number of the market's smallest size. All 358 live perps' figures were even on 2026-12-01; counted on one side, about half would be odd.",
+      "The dollar figure is the one Hyperliquid's own app shows for a market (contracts × mark price; its code read 2026-09-30).",
       'Other sites may count open interest differently and show other totals. This is our definition, not a judgement of theirs.',
     ],
   },
@@ -153,7 +154,7 @@ export const METRICS: Metric[] = [
       'Caps when the page loads (every 5 min on /exchanges and /listings); the at-cap list every minute.',
     span: 'Now.',
     traps: [
-      'Hyperliquid\'s documentation defines the caps as notional ("position size times mark price"). That cap use counts one side of open interest is our reading of live data: no market was over 100% that way (highest 85%, 2026-10-04).',
+      'Hyperliquid\'s documentation defines the caps as notional ("sum of absolute position size times mark price"): longs and shorts together, as the open-interest figure counts them. No market was over 100% (highest 63%, 2026-12-01).',
       "perpDexs and perpDexLimits gave identical per-market caps on all 10 builder exchanges (2026-10-04). The main exchange's at-cap list also holds delisted markets, which are left out.",
       '"At or near cap" means 80% or more of a builder market\'s cap, on every page.',
     ],
@@ -173,12 +174,14 @@ export const METRICS: Metric[] = [
   {
     id: 'oi-volume',
     name: 'Open interest against volume',
-    what: "Open interest divided by the last 24 hours' volume: above 1×, more is held open than traded in a day. A rough sign of how long positions stay open.",
+    what: "Open interest divided by the last 24 hours' volume. A rough sign of how long positions stay open. Open interest counts both sides and volume counts each trade once, so 2× means as much is held open as traded in a day.",
     formula: 'open interest ÷ volume over 24 hours',
     source: 'As open interest and volume.',
     refresh: 'Every 15 s.',
     span: 'Now, against the last 24 hours.',
-    traps: [],
+    traps: [
+      "Volume counts each trade once: Hyperliquid's trades, its one-minute candles and its 24-hour figure agreed in three small markets (2026-12-01).",
+    ],
   },
   {
     id: 'depth',
@@ -283,7 +286,7 @@ export const METRICS: Metric[] = [
   {
     id: 'venue-totals',
     name: 'Totals per exchange',
-    what: "Open interest and volume summed over an exchange's live markets; its share of all builder-exchange open interest.",
+    what: "Open interest and volume summed over an exchange's live markets; its share of all builder-exchange open interest; on /volume, its share and each market's share of all volume counted there (live perps, and spot pairs quoted in USDC).",
     source: 'As open interest and volume.',
     refresh: 'Every 15 s.',
     span: 'Now; volume over the last 24 hours.',
@@ -302,6 +305,16 @@ export interface ChangelogEntry {
 
 /** Every definition change, newest first (plan §3.3). */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    date: '2026-12-01',
+    change:
+      "Open interest: the definition now says that Hyperliquid's figure adds longs and shorts together. The figures shown are unchanged, cap use included; /open-interest also gives the total counted once.",
+  },
+  {
+    date: '2026-12-01',
+    change:
+      "Added to totals per exchange: an exchange's and a market's share of all volume, shown on /volume. No earlier definition changed.",
+  },
   {
     date: '2026-10-04',
     change: "Definitions first published here (before the site's public release).",
