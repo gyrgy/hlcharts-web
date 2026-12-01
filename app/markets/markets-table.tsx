@@ -13,6 +13,7 @@ import { oiSnapshot } from '@/lib/markets/oi-snapshot';
 import { useMarketRows } from '@/lib/markets/use-market-rows';
 import { withOiChange } from '@/lib/markets/with-oi-change';
 import { NEAR_CAP } from '@/lib/oi/near-cap';
+import { Problem } from '../components/problem';
 import { Segmented } from '../components/segmented';
 import { tableBox } from '../components/table-box';
 import { Waiting } from '../components/waiting';
@@ -341,21 +342,15 @@ export function MarketsTable() {
           {sort.desc ? 'highest' : 'lowest'} first)
         </span>
       </div>
-      {startError && (
-        <p style={{ color: 'var(--destructive)' }}>
-          Could not load Hyperliquid&apos;s market list: {startError}
-        </p>
-      )}
+      {startError && <Problem>Could not load Hyperliquid&apos;s market list: {startError}</Problem>}
       {unavailable.length > 0 && (
-        <p style={{ color: 'var(--warning)' }}>
+        <Problem level="warning">
           Not shown: {unavailable.join(', ')}. Hyperliquid&apos;s live data for{' '}
           {unavailable.length > 1 ? 'these exchanges' : 'this exchange'} did not match its market
           list, so its numbers could not be labelled safely.
-        </p>
+        </Problem>
       )}
-      {spotError && tab !== 'main' && (
-        <p style={{ color: 'var(--warning)' }}>Spot data: {spotError}</p>
-      )}
+      {spotError && tab !== 'main' && <Problem level="warning">Spot data: {spotError}</Problem>}
       {pending && tab !== 'spot' ? (
         <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>
       ) : (

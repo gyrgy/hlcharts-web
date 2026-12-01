@@ -23,6 +23,7 @@ import { ChartTable, chartFileName, toCsv } from '@/lib/charts/to-csv';
 import { embedSnippet } from '@/lib/embed/embed-snippet';
 import { ChartLoading } from './chart-loading';
 import { PagePathContext } from './page-path-context';
+import { Problem } from './problem';
 import { tableBox } from './table-box';
 
 const show = (v: string | number | null): string =>
@@ -187,7 +188,11 @@ export function ChartFrame({
           </table>
         </div>
       )}
-      {note && <p style={{ color: 'var(--warning)', fontSize: '0.8em' }}>{note}</p>}
+      {note && (
+        <Problem level="warning" small>
+          {note}
+        </Problem>
+      )}
       <figcaption
         style={{ fontSize: '0.75em', color: 'var(--muted-foreground)', marginTop: '0.2rem' }}
       >

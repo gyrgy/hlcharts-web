@@ -15,6 +15,7 @@ import { FundingChart } from '../../components/funding-chart';
 import { FundingCompareChart } from '../../components/funding-compare-chart';
 import { PagePathContext } from '../../components/page-path-context';
 import { PriceChart } from '../../components/price-chart';
+import { Problem } from '../../components/problem';
 import { TermChart } from '../../learn/term-chart';
 import { Waiting } from '../../components/waiting';
 
@@ -87,15 +88,9 @@ export function EmbedView({ chart }: { chart: ChartId }) {
     };
   }, [client]);
 
-  if (startError)
-    return <p style={{ color: 'var(--destructive)' }}>Could not reach Hyperliquid: {startError}</p>;
+  if (startError) return <Problem>Could not reach Hyperliquid: {startError}</Problem>;
   if (!req) return null;
-  if ('error' in req)
-    return (
-      <p style={{ color: 'var(--destructive)' }}>
-        This embed&apos;s address is not valid: {req.error}
-      </p>
-    );
+  if ('error' in req) return <Problem>This embed&apos;s address is not valid: {req.error}</Problem>;
   const spec = CHART_SPECS[chart];
 
   if (req.chart in OVERVIEW) {
@@ -112,13 +107,9 @@ export function EmbedView({ chart }: { chart: ChartId }) {
   if (req.chart === 'market.price' || req.chart === 'market.funding') {
     const m = markets.get(req.market);
     if (!m)
-      return (
-        <p style={{ color: 'var(--destructive)' }}>
-          Hyperliquid does not list a market called &quot;{req.market}&quot;.
-        </p>
-      );
+      return <Problem>Hyperliquid does not list a market called &quot;{req.market}&quot;.</Problem>;
     if (req.chart === 'market.funding' && !m.perp)
-      return <p style={{ color: 'var(--destructive)' }}>{m.label} is spot: it has no funding.</p>;
+      return <Problem>{m.label} is spot: it has no funding.</Problem>;
     return (
       <PagePathContext.Provider value={m.path}>
         {req.chart === 'market.price' ? (
@@ -134,11 +125,7 @@ export function EmbedView({ chart }: { chart: ChartId }) {
   if (req.chart === 'funding.compare') {
     const unknown = req.markets.filter((k) => !markets.get(k)?.perp);
     if (unknown.length)
-      return (
-        <p style={{ color: 'var(--destructive)' }}>
-          Not perps listed on Hyperliquid: {unknown.join(', ')}.
-        </p>
-      );
+      return <Problem>Not perps listed on Hyperliquid: {unknown.join(', ')}.</Problem>;
     const picks = req.markets
       .filter((k) => !removed.includes(k))
       .map((k) => ({ key: k, label: markets.get(k)?.label ?? k }));

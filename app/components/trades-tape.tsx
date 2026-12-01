@@ -62,7 +62,7 @@ export function TradesTape({ coin }: { coin: string }) {
     };
   }, [client, coin]);
 
-  if (note) return <p style={{ color: 'var(--muted-foreground)' }}>{note}</p>;
+  if (note) return <Waiting>{note}</Waiting>;
   if (!trades.length) return <Waiting>Waiting for trades…</Waiting>;
   const td = {
     padding: '0.15rem 0.6rem',

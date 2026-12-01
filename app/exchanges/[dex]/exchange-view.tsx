@@ -17,6 +17,7 @@ import { tiersText } from '@/lib/listings/tiers-text';
 import { exchangePath } from '@/lib/markets/market-paths';
 import { sortBy } from '@/lib/markets/sort-by';
 import { useMarketRows } from '@/lib/markets/use-market-rows';
+import { Problem } from '../../components/problem';
 import { tableBox } from '../../components/table-box';
 import { Waiting } from '../../components/waiting';
 
@@ -41,20 +42,13 @@ export function ExchangeView({ dex }: { dex: string }) {
   if (!client) return null;
   if (!exchanges) {
     return error ? (
-      <p style={{ color: 'var(--destructive)' }}>
-        Could not load Hyperliquid&apos;s exchange lists: {error}
-      </p>
+      <Problem>Could not load Hyperliquid&apos;s exchange lists: {error}</Problem>
     ) : (
       <Waiting>Loading…</Waiting>
     );
   }
   const listing = exchanges.find((e) => e.dex === dex);
-  if (!listing)
-    return (
-      <p style={{ color: 'var(--destructive)' }}>
-        This exchange is no longer in Hyperliquid&apos;s list.
-      </p>
-    );
+  if (!listing) return <Problem>This exchange is no longer in Hyperliquid&apos;s list.</Problem>;
   const summary = exchangeSummaries(exchanges, ready ? rows : [], totals.caps).find(
     (s) => s.dex === dex
   )!;

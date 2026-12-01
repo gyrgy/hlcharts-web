@@ -20,6 +20,7 @@ import { DEFAULT_PRICE_INTERVAL, PRICE_INTERVALS, PriceInterval } from '@/lib/ch
 import { ChartTable, utcIso } from '@/lib/charts/to-csv';
 import { ChartFrame } from './chart-frame';
 import { Segmented } from './segmented';
+import { Waiting } from './waiting';
 
 const HEIGHT = 340;
 
@@ -135,9 +136,7 @@ export function PriceChart({
         onChange={(id) => setInterval_(PRICE_INTERVALS.find((iv) => iv.id === id) ?? interval)}
         className="mb-2"
       />
-      {!data && (note || candles) && (
-        <p style={{ color: 'var(--muted-foreground)' }}>{note || 'No trades in this range.'}</p>
-      )}
+      {!data && (note || candles) && <Waiting>{note || 'No trades in this range.'}</Waiting>}
       <ChartFrame
         id={CHART_ID.marketPrice}
         title={`${name} price, ${interval.axis}`}
@@ -153,7 +152,8 @@ export function PriceChart({
       >
         <div ref={box} style={{ width: '100%' }} />
         <p style={{ fontSize: '0.8em', color: 'var(--muted-foreground)', margin: '0.2rem 0 0' }}>
-          {interval.axis}, trade prices, UTC. {note && data ? note : ''}
+          {interval.axis}, trade prices, UTC.{' '}
+          {note && data && <span data-nosnippet="">{note}</span>}
         </p>
       </ChartFrame>
     </div>

@@ -15,6 +15,7 @@ import { useLiveClient } from '@/lib/live/use-live-client';
 import { loadIndex } from '@/lib/search/load-index';
 import { SearchEntry } from '@/lib/search/types';
 import { SITE_PAGES } from '@/lib/site-pages';
+import { Waiting } from './components/waiting';
 import { PerpPageView } from './perps/perp-page-view';
 import { SpotPageView } from './spot/spot-page-view';
 
@@ -80,9 +81,7 @@ export function MissingPage() {
     <main>
       <h1>Not found</h1>
       {!result && !startError ? (
-        <p style={{ color: 'var(--muted-foreground)' }}>
-          Checking whether this is a market listed since our last update…
-        </p>
+        <Waiting>Checking whether this is a market listed since our last update…</Waiting>
       ) : (
         <p style={{ maxWidth: '50rem' }}>
           There is no page at this address. Every market is in the{' '}

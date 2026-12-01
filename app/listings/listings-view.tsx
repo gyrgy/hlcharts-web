@@ -14,6 +14,7 @@ import { ExchangeListing, listings, MarginRule } from '@/lib/listings/listings';
 import { tiersText } from '@/lib/listings/tiers-text';
 import { useLiveClient } from '@/lib/live/use-live-client';
 import { usePolledInfo } from '@/lib/live/use-polled-info';
+import { Problem } from '../components/problem';
 import { tableBox } from '../components/table-box';
 import { Waiting } from '../components/waiting';
 
@@ -124,9 +125,7 @@ export function ListingsView() {
   const error = dexes.error || metas.error;
   if (!dexes.data || !metas.data) {
     return error ? (
-      <p style={{ color: 'var(--destructive)' }}>
-        Could not load Hyperliquid&apos;s market lists: {error}
-      </p>
+      <Problem>Could not load Hyperliquid&apos;s market lists: {error}</Problem>
     ) : (
       <Waiting>Loading the market lists…</Waiting>
     );
@@ -136,11 +135,7 @@ export function ListingsView() {
   try {
     exchanges = listings(dexes.data, metas.data, new Set(atCap.data ?? []));
   } catch (e) {
-    return (
-      <p style={{ color: 'var(--destructive)' }}>
-        Hyperliquid&apos;s lists did not line up: {String(e)}
-      </p>
-    );
+    return <Problem>Hyperliquid&apos;s lists did not line up: {String(e)}</Problem>;
   }
   const now = Date.now();
   const a = auction.data ? auctionView(auction.data, now) : null;

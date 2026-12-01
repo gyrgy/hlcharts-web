@@ -14,6 +14,7 @@ import { useMarketRows } from '@/lib/markets/use-market-rows';
 import { NEAR_CAP } from '@/lib/oi/near-cap';
 import { oiBoard, OiRow } from '@/lib/oi/oi-board';
 import { OiTreemap } from '../components/oi-treemap';
+import { Problem } from '../components/problem';
 import { tableBox } from '../components/table-box';
 import { Waiting } from '../components/waiting';
 
@@ -80,8 +81,7 @@ export function OiView() {
   const [exchange, setExchange] = useState<string | null>(null);
   const [sort, setSort] = useState<{ id: string; desc: boolean }>({ id: 'oi', desc: true });
   if (!client) return null;
-  if (startError)
-    return <p style={{ color: 'var(--destructive)' }}>Could not reach Hyperliquid: {startError}</p>;
+  if (startError) return <Problem>Could not reach Hyperliquid: {startError}</Problem>;
   if (!ready) return <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>;
 
   const board = oiBoard(rows, client.universe.dexes);

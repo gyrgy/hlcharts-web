@@ -17,6 +17,7 @@ import { DEFAULT_FUNDING_RANGE, FUNDING_RANGES, FundingRange } from '@/lib/chart
 import { ChartTable, utcIso } from '@/lib/charts/to-csv';
 import { ChartFrame } from './chart-frame';
 import { Segmented } from './segmented';
+import { Waiting } from './waiting';
 
 const DAY = 86_400_000;
 const HEIGHT = 220;
@@ -137,7 +138,7 @@ export function FundingChart({
         onChange={(id) => setRange(FUNDING_RANGES.find((r) => r.id === id) ?? range)}
         className="mb-2"
       />
-      {!data && note && <p style={{ color: 'var(--muted-foreground)' }}>{note}</p>}
+      {!data && note && <Waiting>{note}</Waiting>}
       <ChartFrame
         id={CHART_ID.marketFunding}
         title={`${name} funding and premium, last ${range.days} days`}

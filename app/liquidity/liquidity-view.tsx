@@ -18,6 +18,7 @@ import { siblingVenue } from '@/lib/markets/sibling-rules';
 import { sortBy } from '@/lib/markets/sort-by';
 import { MarketRow } from '@/lib/markets/types';
 import { useMarketRows } from '@/lib/markets/use-market-rows';
+import { Problem } from '../components/problem';
 import { Segmented } from '../components/segmented';
 import { tableBox } from '../components/table-box';
 import { Waiting } from '../components/waiting';
@@ -87,8 +88,7 @@ export function LiquidityView() {
     return () => clearTimeout(t);
   }, [ready, tab]);
   if (!client) return null;
-  if (startError)
-    return <p style={{ color: 'var(--destructive)' }}>Could not reach Hyperliquid: {startError}</p>;
+  if (startError) return <Problem>Could not reach Hyperliquid: {startError}</Problem>;
   if (!ready) return <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>;
 
   const bandValue = DEPTH_BANDS[band];

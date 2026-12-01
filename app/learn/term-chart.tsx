@@ -21,6 +21,7 @@ import { FundingChart } from '../components/funding-chart';
 import { FundingHistogramChart } from '../components/funding-histogram-chart';
 import { MarketMap } from '../components/market-map';
 import { OiTreemap } from '../components/oi-treemap';
+import { Problem } from '../components/problem';
 import { RateCurveChart } from '../components/rate-curve-chart';
 import { BuilderFeeChart } from './builder-fee-chart';
 import { FeeScheduleChart } from './fee-schedule-chart';
@@ -40,8 +41,7 @@ export function TermChart({ chart }: { chart: TermChartId }) {
     LENDING_POLL_MS
   );
   if (!client) return null;
-  if (startError)
-    return <p style={{ color: 'var(--destructive)' }}>Could not reach Hyperliquid: {startError}</p>;
+  if (startError) return <Problem>Could not reach Hyperliquid: {startError}</Problem>;
   if (!ready) return <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>;
 
   const perps = rows.filter((r) => r.kind === 'perp' && !r.delisted);

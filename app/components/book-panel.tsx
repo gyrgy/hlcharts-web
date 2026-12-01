@@ -61,12 +61,11 @@ export function BookPanel({ coin }: { coin: string }) {
     };
   }, [client, coin]);
 
-  if (note) return <p style={{ color: 'var(--muted-foreground)' }}>{note}</p>;
+  if (note) return <Waiting>{note}</Waiting>;
   if (!fine) return <Waiting>Waiting for the book…</Waiting>;
   const near = nearBookStats(fine);
   const figures = bookFigures(fine, middle.data, coarse.data);
-  if (!near || !figures)
-    return <p style={{ color: 'var(--muted-foreground)' }}>The book is empty on one side.</p>;
+  if (!near || !figures) return <Waiting>The book is empty on one side.</Waiting>;
   const td = {
     padding: '0.2rem 0.7rem',
     textAlign: 'right' as const,
@@ -130,9 +129,9 @@ export function BookPanel({ coin }: { coin: string }) {
         grouped books, read so they can only understate depth and overstate cost: hence &quot;at
         least&quot; and &quot;at most&quot;. &quot;Not measured&quot; means no book reaches that
         far; it is never a zero. Fees are not included.
-        {middle.error || coarse.error
-          ? ` Grouped books: ${middle.error || coarse.error}.`
-          : ''}{' '}
+        {(middle.error || coarse.error) && (
+          <span data-nosnippet=""> Grouped books: {middle.error || coarse.error}.</span>
+        )}{' '}
         Source: Hyperliquid <code>l2Book</code> (live, and grouped at 4 and 3 significant figures).
       </p>
     </section>

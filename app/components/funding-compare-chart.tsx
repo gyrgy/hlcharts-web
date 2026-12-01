@@ -22,6 +22,7 @@ import { CHART_ID } from '@/lib/charts/chart-registry';
 import { COMPARE_DAYS, CompareDays, CompareUnit, MAX_COMPARE_MARKETS } from '@/lib/charts/ranges';
 import { ChartTable, utcIso } from '@/lib/charts/to-csv';
 import { ChartFrame } from './chart-frame';
+import { Problem } from './problem';
 import { Segmented } from './segmented';
 import { tableBox } from './table-box';
 
@@ -227,9 +228,9 @@ export function FundingCompareChart({
         </p>
       )}
       {errors.map((p) => (
-        <p key={p.key} style={{ color: 'var(--destructive)' }}>
+        <Problem key={p.key}>
           Could not load {p.label}: {failed.current.get(p.key)}
-        </p>
+        </Problem>
       ))}
       {loaded.length > 0 && pending.length > 0 && (
         <div data-nosnippet="" role="status">

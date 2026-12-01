@@ -19,6 +19,7 @@ import { MarketRow } from '@/lib/markets/types';
 import { useMarketRows } from '@/lib/markets/use-market-rows';
 import { NEAR_CAP } from '@/lib/oi/near-cap';
 import { MarketMap } from './components/market-map';
+import { Problem } from './components/problem';
 import { tableBox } from './components/table-box';
 import { Waiting } from './components/waiting';
 
@@ -77,8 +78,7 @@ export function HomeLive() {
     LENDING_POLL_MS
   );
   if (!client) return null;
-  if (startError)
-    return <p style={{ color: 'var(--destructive)' }}>Could not reach Hyperliquid: {startError}</p>;
+  if (startError) return <Problem>Could not reach Hyperliquid: {startError}</Problem>;
   if (!ready) return <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>;
 
   const perps = rows.filter((r) => r.kind === 'perp' && !r.delisted);
@@ -132,7 +132,7 @@ export function HomeLive() {
           </div>
         ))}
       </div>
-      {spotError && <p style={{ color: 'var(--warning)' }}>Spot data: {spotError}</p>}
+      {spotError && <Problem level="warning">Spot data: {spotError}</Problem>}
       <p style={{ fontSize: '0.75em', color: 'var(--muted-foreground)', marginTop: 0 }}>
         Open interest: contracts × mark price, summed over a venue&apos;s live markets. Volume:
         traded value over the last 24 hours; for spot, pairs quoted in USDC only (nearly all of it).{' '}

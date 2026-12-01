@@ -18,6 +18,7 @@ import {
 } from '@/lib/lending/rate-model';
 import { useLiveClient } from '@/lib/live/use-live-client';
 import { usePolledInfo } from '@/lib/live/use-polled-info';
+import { Problem } from '../components/problem';
 import { RateCurveChart } from '../components/rate-curve-chart';
 import { tableBox } from '../components/table-box';
 import { Waiting } from '../components/waiting';
@@ -69,9 +70,7 @@ export function LendingBoard() {
   if (!client) return null;
   if (!reply.data) {
     return reply.error ? (
-      <p style={{ color: 'var(--destructive)' }}>
-        Could not load the lending market: {reply.error}
-      </p>
+      <Problem>Could not load the lending market: {reply.error}</Problem>
     ) : (
       <Waiting>Loading the lending market…</Waiting>
     );
@@ -88,7 +87,7 @@ export function LendingBoard() {
 
   return (
     <>
-      {reply.error && <p style={{ color: 'var(--warning)' }}>Last refresh failed: {reply.error}</p>}
+      {reply.error && <Problem level="warning">Last refresh failed: {reply.error}</Problem>}
       <p style={{ fontSize: '1.05em' }}>
         Stablecoins: <b>{usdCompact(sum(stable, 'suppliedUsd'))}</b> supplied,{' '}
         <b>{usdCompact(sum(stable, 'borrowedUsd'))}</b> borrowed.
@@ -182,10 +181,10 @@ export function LendingBoard() {
         </>
       )}
       {offModel.length > 0 && (
-        <p style={{ color: 'var(--warning)', maxWidth: '50rem' }}>
+        <Problem level="warning">
           The rates Hyperliquid reports for {offModel.map((r) => r.name).join(', ')} do not follow
           the documented formula right now, so they are shown as reported and not explained here.
-        </p>
+        </Problem>
       )}
       <p style={{ ...small, maxWidth: '50rem' }}>
         This page shows the market as a whole. No account&apos;s lending, borrowing or health is

@@ -19,6 +19,7 @@ import {
 } from '@/lib/learn/twap-plan';
 import { LiveClient } from '@/lib/live/live-client';
 import { usePolledInfo } from '@/lib/live/use-polled-info';
+import { Waiting } from '../components/waiting';
 
 const SIZES = [100_000, 1_000_000, 10_000_000];
 /** Three REST books (6 weight) every 10 s: 36 of the tab's ~600 a minute. */
@@ -48,8 +49,7 @@ export function TwapExample({
     false
   );
   const plan = twapPlan(size, TWAP_MAX_PLANNED_S);
-  if (!fine.data)
-    return <p style={{ color: 'var(--muted-foreground)' }}>{fine.error || 'Reading the book…'}</p>;
+  if (!fine.data) return <Waiting>{fine.error || 'Reading the book…'}</Waiting>;
   const one = costAt(fine.data, middle.data, coarse.data, 'buy', plan.suborderUsd);
   const all = costAt(fine.data, middle.data, coarse.data, 'buy', size);
   return (

@@ -18,6 +18,7 @@ import {
   PREMIUM_SET_COLOUR,
 } from '../components/funding-histogram-chart';
 import { FundingCompareChart, MAX_PICKS, pickColour } from '../components/funding-compare-chart';
+import { Problem } from '../components/problem';
 import { Segmented } from '../components/segmented';
 import { tableBox } from '../components/table-box';
 import { Waiting } from '../components/waiting';
@@ -167,8 +168,7 @@ export function FundingView() {
     );
   }, [picks, ready, rows]);
   if (!client) return null;
-  if (startError)
-    return <p style={{ color: 'var(--destructive)' }}>Could not reach Hyperliquid: {startError}</p>;
+  if (startError) return <Problem>Could not reach Hyperliquid: {startError}</Problem>;
   if (!ready) return <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>;
 
   const board = fundingBoard(rows, client.universe.dexes);

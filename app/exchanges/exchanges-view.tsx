@@ -12,6 +12,7 @@ import { MISSING, pct, shortAddress, usdCompact } from '@/lib/format/format';
 import { MAIN_DEX } from '@/lib/hl/constants';
 import { useMarketRows } from '@/lib/markets/use-market-rows';
 import { NEAR_CAP } from '@/lib/oi/near-cap';
+import { Problem } from '../components/problem';
 import { tableBox } from '../components/table-box';
 import { Waiting } from '../components/waiting';
 
@@ -26,9 +27,7 @@ export function ExchangesView() {
   if (!client) return null;
   if (!exchanges) {
     return error ? (
-      <p style={{ color: 'var(--destructive)' }}>
-        Could not load Hyperliquid&apos;s exchange lists: {error}
-      </p>
+      <Problem>Could not load Hyperliquid&apos;s exchange lists: {error}</Problem>
     ) : (
       <Waiting>Loading the exchange lists…</Waiting>
     );
@@ -56,7 +55,7 @@ export function ExchangesView() {
     <>
       {!ready && <Waiting>Waiting for Hyperliquid&apos;s live figures…</Waiting>}
       {totals.error && (
-        <p style={{ color: 'var(--warning)' }}>Some exchange caps did not load: {totals.error}</p>
+        <Problem level="warning">Some exchange caps did not load: {totals.error}</Problem>
       )}
       <div {...tableBox()}>
         <table

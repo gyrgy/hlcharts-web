@@ -17,6 +17,7 @@ import { MAIN_DEX } from '@/lib/hl/constants';
 import { exchangePath } from '@/lib/markets/market-paths';
 import { siblingVenue } from '@/lib/markets/sibling-rules';
 import { useMarketRows } from '@/lib/markets/use-market-rows';
+import { Problem } from '../../components/problem';
 import { tableBox } from '../../components/table-box';
 import { Waiting } from '../../components/waiting';
 
@@ -37,11 +38,7 @@ export function CompareView() {
   );
   if (!client) return null;
   if (startError || error)
-    return (
-      <p style={{ color: 'var(--destructive)' }}>
-        Could not reach Hyperliquid: {startError || error}
-      </p>
-    );
+    return <Problem>Could not reach Hyperliquid: {startError || error}</Problem>;
   if (!ready || !exchanges) return <Waiting>Waiting for Hyperliquid&apos;s live data…</Waiting>;
 
   const venues = exchanges.filter((e) => e.live > 0);

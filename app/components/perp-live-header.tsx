@@ -8,6 +8,7 @@ import { INFO, MAIN_DEX } from '@/lib/hl/constants';
 import { ago, MISSING, pct, pctSigned, price, usdCompact } from '@/lib/format/format';
 import { useLiveClient } from '@/lib/live/use-live-client';
 import { usePolledInfo } from '@/lib/live/use-polled-info';
+import { Problem } from './problem';
 import { Waiting } from './waiting';
 
 const AT_CAP_POLL_MS = 60_000;
@@ -21,8 +22,7 @@ export function PerpLiveHeader({ coin, dex }: { coin: string; dex: string }) {
     AT_CAP_POLL_MS
   );
   if (!client) return null;
-  if (startError)
-    return <p style={{ color: 'var(--destructive)' }}>Could not reach Hyperliquid: {startError}</p>;
+  if (startError) return <Problem>Could not reach Hyperliquid: {startError}</Problem>;
   const row = client.store.perp(coin);
   const state = client.store.dexState.get(dex);
   if (!row) {
